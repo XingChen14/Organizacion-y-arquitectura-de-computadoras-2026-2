@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\orimu\\source\\repos\\Practica4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F3C544DA-5F87-4331-B644-9BBCC8030705}|Project1\\Project1.vcxproj|C:\\Users\\orimu\\source\\repos\\Practica4\\Project1\\main.asm||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F3C544DA-5F87-4331-B644-9BBCC8030705}|Project1\\Project1.vcxproj|solutionrelative:Project1\\main.asm||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{be4d7042-ba3f-11d2-840e-00c04f9902c1}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main.asm",
+              "DocumentMoniker": "C:\\Users\\orimu\\source\\repos\\Practica4\\Project1\\main.asm",
+              "RelativeDocumentMoniker": "Project1\\main.asm",
+              "ToolTip": "C:\\Users\\orimu\\source\\repos\\Practica4\\Project1\\main.asm",
+              "RelativeToolTip": "Project1\\main.asm",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-09-22T22:19:21.382Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

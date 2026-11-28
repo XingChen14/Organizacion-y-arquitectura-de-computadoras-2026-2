@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\orimu\\source\\repos\\PlantillaOAC1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2098FD19-DBF5-4645-A6E4-1DA4A77AE3D1}|PlantillaOAC1\\PlantillaOAC1.vcxproj|C:\\Users\\orimu\\source\\repos\\PlantillaOAC1\\PlantillaOAC1\\main.asm||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{2098FD19-DBF5-4645-A6E4-1DA4A77AE3D1}|PlantillaOAC1\\PlantillaOAC1.vcxproj|solutionrelative:PlantillaOAC1\\main.asm||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{be4d7042-ba3f-11d2-840e-00c04f9902c1}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main.asm",
+              "DocumentMoniker": "C:\\Users\\orimu\\source\\repos\\PlantillaOAC1\\PlantillaOAC1\\main.asm",
+              "RelativeDocumentMoniker": "PlantillaOAC1\\main.asm",
+              "ToolTip": "C:\\Users\\orimu\\source\\repos\\PlantillaOAC1\\PlantillaOAC1\\main.asm",
+              "RelativeToolTip": "PlantillaOAC1\\main.asm",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAAPYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-13T22:08:58.481Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

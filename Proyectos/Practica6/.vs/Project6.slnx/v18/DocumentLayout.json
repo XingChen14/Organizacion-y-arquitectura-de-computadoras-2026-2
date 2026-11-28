@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\orimu\\source\\repos\\Project6\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5ED6184F-3855-4C0E-B1BC-487395BC2DE6}|Project6\\Project6.vcxproj|C:\\Users\\orimu\\source\\repos\\Project6\\Project6\\main.asm||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{5ED6184F-3855-4C0E-B1BC-487395BC2DE6}|Project6\\Project6.vcxproj|solutionrelative:Project6\\main.asm||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{be4d7042-ba3f-11d2-840e-00c04f9902c1}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main.asm",
+              "DocumentMoniker": "C:\\Users\\orimu\\source\\repos\\Project6\\Project6\\main.asm",
+              "RelativeDocumentMoniker": "Project6\\main.asm",
+              "ToolTip": "C:\\Users\\orimu\\source\\repos\\Project6\\Project6\\main.asm",
+              "RelativeToolTip": "Project6\\main.asm",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAYwHcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-27T21:43:17.195Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
