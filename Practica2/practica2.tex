@@ -1,0 +1,199 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\setlength{\headheight}{13.59999pt}
+\graphicspath{{fotos/}{../sourse/}}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\captionsetup{hypcap=false}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UABC -- Facultad de Ingeniería}
+\fancyhead[R]{\small Práctica \#2}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+\newcommand{\foto}[3]{%
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}%
+    \captionof{figure}{#3}%
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Large \textbf{Universidad Autónoma de Baja California}\par}
+    \vspace{0.25cm}
+    {\large \textbf{Facultad de Ingeniería}\par}
+    \vspace{1.2cm}
+    
+    \includegraphics[width=0.38\textwidth]{logo.png}\par
+    \vspace{1.2cm}
+    
+    {\large \textbf{Laboratorio de Organización y Arquitectura de Computadoras}\par}
+    \vspace{0.8cm}
+    
+    {\LARGE \textbf{Práctica \#2}\par}
+    \vspace{0.35cm}
+    {\Large \textbf{Organización y arquitectura de una laptop}\par}
+    \vspace{2cm}
+    
+    \textbf{\large Nombre del alumno:} \\
+    \textbf{Ana Chen Zhang} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del profesor:} \\
+    \textbf{Felix Arredondo Santamaria} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Fecha de entrega:} \\
+    \textbf{27/11/2026} \\
+    
+    \vspace{2cm}
+    
+    \vfill
+\end{titlepage}
+
+\section{Introducción}
+
+En esta práctica se inspeccionó una computadora portátil para identificar su procesador, memoria y dispositivos de entrada y salida. La revisión combinó fotografías del desmontaje con la documentación de la placa para ubicar las funciones del puente norte y del puente sur.
+
+\section{Objetivo}
+
+Relacionar el procesamiento, la memoria, la entrada y salida y la interconexión con los componentes visibles de la portátil. Identificar dónde se implementan ambos puentes y comparar su organización con la computadora de escritorio de la Práctica 1.
+
+\section{Fundamento}
+
+La arquitectura describe las características del sistema que utiliza el software, como el conjunto de instrucciones. La organización explica cómo se implementan esas características mediante componentes físicos y enlaces.
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item \textbf{Procesamiento.} La CPU ejecuta instrucciones y opera sobre los datos. Los gráficos integrados realizan tareas de procesamiento y salida de video.
+    \item \textbf{Memoria principal.} La RAM conserva temporalmente los datos y las instrucciones en uso. En la portátil, el módulo SO-DIMM se comunica con el controlador de memoria integrado en el procesador.
+    \item \textbf{Entrada y salida (E/S).} Los controladores y conectores permiten intercambiar información con la red, los dispositivos USB, la pantalla y las unidades de almacenamiento.
+    \item \textbf{Interconexión.} Las pistas de la placa transportan señales entre componentes. SATA enlaza unidades de almacenamiento y USB conecta periféricos.
+\end{itemize}
+
+\section{Equipo y material}
+
+Computadora portátil, desarmadores de precisión, mesa de trabajo y cámara para el registro fotográfico.
+
+\section{Procedimiento}
+
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \item Se registró el interior de la portátil para ubicar la placa base, el sistema de refrigeración y la unidad óptica.
+    \item Se documentaron el módulo SO-DIMM, los conectores de E/S y la tarjeta auxiliar USB.
+    \item Se inspeccionó la placa con el disipador retirado y se fotografió el reverso para identificar el controlador Nuvoton.
+    \item Se comparó el código impreso en la placa con la documentación de la plataforma para ubicar las funciones de ambos puentes.
+\end{enumerate}
+
+
+\section{Resultados e identificación de componentes}
+
+La serigrafía \texttt{DA0ZQMMB6H0 REV:H} identifica la placa Quanta ZQM, asociada con la familia Acer Aspire E5-411. La documentación de esta plataforma indica que utiliza un sistema en chip (SoC) Intel Bay Trail-M. Los residuos de pasta térmica cubren la inscripción del encapsulado y limitan la identificación a la familia del procesador. \cite{placa,zqm}
+
+\begin{center}
+    \foto{7.1cm}{interior.jpg}{Interior de la computadora portátil. El conjunto de ventilador y disipador está a la izquierda, el módulo inalámbrico se observa hacia el centro y la unidad óptica se encuentra a la derecha.}
+\end{center}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.4cm}X@{}}
+\toprule
+\textbf{Función} & \textbf{Componente identificado y evidencia} \\
+\midrule
+Procesamiento & SoC Intel Bay Trail-M bajo el disipador. La pasta térmica señala la zona de contacto con el conjunto de refrigeración. \\
+Memoria principal & Módulo Samsung SO-DIMM de 4 GB. En la placa se distingue el conector DIMM1. \\
+Entrada y salida & Puertos USB, salida VGA, conector Ethernet, módulo inalámbrico y unidad óptica DVD. \\
+Interconexión & Pistas de la placa, conectores SATA y cable plano que enlaza la tarjeta auxiliar USB con la placa base. \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{Distribución de los componentes}
+
+El disipador lleva el calor desde el encapsulado del procesador hasta la zona de ventilación. La batería de botón respalda el reloj del equipo y se distingue de la batería principal de la portátil. La tarjeta inalámbrica se reconoce por sus cables de antena y su conector en la placa.
+
+
+\subsection{Procesador, memoria y controlador auxiliar}
+
+\begin{center}
+\begin{minipage}[t]{0.61\linewidth}
+    \centering
+    \foto{6.7cm}{placa-zqm.jpg}{Placa Quanta ZQM. El SoC es el encapsulado con pasta térmica, a la derecha de DIMM1 y por encima de la pila.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+    \centering
+    \foto{6.7cm}{ram-controlador.jpg}{Módulo Samsung de 4 GB y controlador embebido Nuvoton en el reverso de la placa.}
+\end{minipage}
+\end{center}
+
+El módulo Samsung aparece retirado en la figura 3. La etiqueta \texttt{PC3L-12800S} identifica un SO-DIMM DDR3L-1600 nominal. Esa cifra describe la especificación del módulo y la frecuencia de operación depende de la configuración del equipo. En la figura 2 se aprecia DIMM1 con su conector y también la zona serigrafiada DIMM2, donde se ven las huellas para un conector.
+
+\subsection{Periféricos y conexiones internas}
+
+\begin{center}
+\begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \foto{4.1cm}{tarjeta-usb.jpg}{Tarjeta auxiliar con dos puertos USB y conector para el cable plano que la une a la placa base.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \foto{4.1cm}{unidad-dvd.jpg}{Unidad óptica retirada durante el desmontaje. Su etiqueta la identifica como grabadora de DVD.}
+\end{minipage}
+\end{center}
+
+La tarjeta auxiliar permite ubicar puertos USB en otro borde del gabinete. La unidad óptica se comunica con la placa por SATA, según la documentación de ZQM. Estas dos piezas muestran cómo las conexiones internas amplían la E/S sin ocupar toda la superficie de la placa base. \cite{zqm}
+
+\clearpage
+\subsection{Identificación del puente norte y del puente sur}
+
+\textbf{Puente norte.} En la arquitectura clásica, el puente norte coordinaba las comunicaciones de alta velocidad con la RAM y el sistema gráfico. En la portátil, el controlador de memoria y los gráficos están integrados en el SoC Intel Bay Trail-M. Estas funciones se ubican en el encapsulado con pasta térmica visible en la figura 2. \cite{zqm,baytrail}
+
+\textbf{Puente sur.} Sus funciones de entrada y salida, como el control de USB y SATA, se encuentran en el mismo SoC. El Nuvoton visible en el reverso de la placa es un controlador embebido auxiliar. La documentación de ZQM lo identifica por separado del procesador y de sus interfaces de E/S. \cite{zqm,baytrail}
+
+\subsection{Comparación con la computadora de escritorio}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}XX@{}}
+\toprule
+\textbf{Función} & \textbf{Dell de escritorio} & \textbf{Portátil Quanta ZQM} \\
+\midrule
+Memoria principal & Módulos DIMM en la placa base. & Módulo SO-DIMM DDR3L de 4 GB observado. \\
+Puente norte & Controlador de memoria integrado en el Core i7-3770. & Controlador de memoria y gráficos integrados en el SoC Bay Trail-M. \\
+Puente sur & Chip Intel Q77 Express (PCH) separado del procesador. & Controladores USB y SATA integrados en el SoC Bay Trail-M. \\
+Refrigeración & Disipador y ventilador para el procesador del equipo de escritorio. & Conjunto compacto de disipador y ventilador ajustado al chasis portátil. \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{Conclusiones}
+
+La inspección permitió ubicar la CPU, la memoria, los puertos y las conexiones internas de la portátil. El código de la placa y la documentación de ZQM fueron necesarios para distinguir las funciones de los dos puentes. En la laptop, ambas se concentran en el encapsulado Intel Bay Trail-M. En la Dell de escritorio, el procesador controla la memoria y un Intel Q77 separado se encarga de buena parte de la E/S. Las fotos respaldan la identificación física de los elementos, mientras que la documentación permite explicar cómo se reparten sus funciones.
+
+\renewcommand{\refname}{Referencias}
+\begin{thebibliography}{9}
+\small
+\bibitem{placa} Chambers Design. \href{https://chambersdesigninc.com/board/da0zqmmb6h0/}{\textit{DA0ZQMMB6H0 -- Acer Aspire E5-411}}. Identificación de la placa y revisión.
+\bibitem{zqm} Quanta Computer. \href{https://eletronicabr.com/en/files/file/4941-acer-e5-411-motherboard-schematic-schematic/}{\textit{Acer E5-411 / Quanta ZQM: esquema de la placa}}. Resumen de la plataforma y del controlador embebido.
+\bibitem{baytrail} Intel. \href{https://www.intel.com/content/www/us/en/products/sku/82103/intel-celeron-processor-n2840-1m-cache-up-to-2-58-ghz/specifications.html}{\textit{Intel Celeron N2840}}. Ficha de un procesador móvil Bay Trail como referencia para las interfaces de memoria, gráficos y E/S.
+\end{thebibliography}
+\end{document}

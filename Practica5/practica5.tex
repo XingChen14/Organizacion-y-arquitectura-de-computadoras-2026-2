@@ -1,0 +1,181 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{../sourse/}}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{lipsum} % paquete para texto de relleno
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\setlength{\headheight}{13.59999pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UABC -- Facultad de Ingeniería}
+\fancyhead[R]{\small Práctica \#7}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% Portada
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    \textbf{\large Universidad Autónoma de Baja California}\\
+    \textbf{\large Facultad de Ingeniería}\\
+    \includegraphics[width=0.3\textwidth]{logo.png} %Colocar aqui la dirección de su imagen del logo
+    
+    \textbf{\large Laboratorio de Organización y arquitectura de computadoras}\\
+        \vspace{2cm}
+    \textbf{\Huge Práctica \# 5} \\
+    \textbf{\LARGE Banderas en MASMx86, Saltos Condicionales, Contador Bidireccional y Paridad} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del alumno:} \\
+    \textbf{Ana Chen Zhang} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del profesor:} \\
+    \textbf{Felix Arredondo Santamaria} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Fecha de entrega:} \\
+    \textbf{27/11/2026} \\
+    
+    \vspace{2cm}
+    
+    \vfill
+
+\end{titlepage}
+
+\section{Introducci\'on}
+En la programaci\'on en lenguaje ensamblador para la arquitectura x86, el control del flujo de ejecuci\'on depende estrechamente del estado interno del procesador tras cada operaci\'on aritm\'etica o l\'ogica. A diferencia de los lenguajes de alto nivel donde las estructuras condicionales y los ciclos se expresan de forma abstracta, en ensamblador las decisiones se toman evaluando las banderas de estado y ejecutando saltos condicionales o incondicionales.
+
+El objetivo general de esta pr\'actica es comprender y aplicar el registro de banderas en MASMx86, verificar el comportamiento de las instrucciones de salto condicional en casos donde el salto se ejecuta y donde no se ejecuta, e implementar rutinas en ensamblador para un contador ascendente-descendente acotado y para la determinaci\'on de paridad de un n\'umero.
+
+El estudio de las banderas y los saltos condicionales es fundamental en Organizaci\'on y Arquitectura de Computadoras (OAC) porque permite construir estructuras de control eficientes, validar rangos y l\'imites de variables, y analizar c\'omo el hardware interpreta valores con signo y sin signo.
+
+\section{Problem\'atica y Justificaci\'on}
+Un error frecuente al programar en ensamblador es confundir las condiciones para datos con signo y datos sin signo, o asumir que una instrucci\'on de salto se comporta igual tras distintas operaciones (como \texttt{CMP}, \texttt{TEST}, \texttt{ADD} o \texttt{SUB}). Si no se verifica cu\'ando entra y cu\'ando no entra un salto condicional, el flujo del programa puede desviarse de manera impredecible o quedar atrapado en ciclos incorrectos.
+
+Esta pr\'actica justifica su relevancia al obligar a observar directamente la activaci\'on o desactivaci\'on de las banderas y el efecto de cada salto condicional en un programa ejecutable en MASMx86 (\texttt{.386}, modelo \texttt{flat}, \texttt{stdcall}).
+
+Entre sus aplicaciones pr\'acticas y te\'oricas se encuentran el control de l\'imites en temporizadores o reguladores de variables dentro de un rango definido, el filtrado o clasificaci\'on de datos num\'ericos a bajo nivel y la depuraci\'on de rutinas de control en sistemas embebidos y de bajo nivel.
+
+\section{Objetivos de la pr\'actica}
+\textbf{Objetivo general:} Implementar y comprobar en MASMx86 el uso del registro de banderas, las instrucciones de salto condicional y dos programas de control de flujo basados en operaciones aritm\'eticas y saltos.
+
+\textbf{Objetivos espec\'ificos:}
+\begin{itemize}
+    \item Investigar y describir las banderas disponibles en MASMx86 y su funci\'on en la ejecuci\'on de instrucciones.
+    \item Comprobar el funcionamiento b\'asico (cu\'ando salta y cu\'ando no salta) de las instrucciones de salto condicional indicadas en la gu\'ia de la pr\'actica.
+    \item Implementar un contador inicializado en $5$ que incremente hasta $10$ y decrezca hasta $5$ de manera indefinida utilizando \texttt{MOV}, \texttt{ADD}, \texttt{SUB} y saltos condicionales.
+    \item Implementar un programa que determine si un n\'umero almacenado en un registro es par o impar mediante operaciones aritm\'eticas y saltos condicionales, almacenando $1$ para par y $0$ para impar.
+\end{itemize}
+
+\section{Marco te\'orico}
+\subsection{Banderas disponibles en MASMx86}
+En la arquitectura x86 (en MASMx86 con \texttt{.386}), el registro de banderas (\texttt{FLAGS} de $16$ bits / \texttt{EFLAGS} de $32$ bits) contiene bits individuales que reflejan el resultado de operaciones aritm\'eticas y l\'ogicas o controlan modos de operaci\'on del procesador. Las principales banderas de estado y control utilizadas en este nivel son:
+
+\begin{itemize}
+    \item \textbf{Carry Flag (CF / CY):} Se activa ($1$) cuando una operaci\'on aritm\'etica genera acarreo o pr\'estamo en el bit m\'as significativo (operaciones sin signo); de lo contrario vale $0$.
+    \item \textbf{Parity Flag (PF / PE):} Se activa ($1$) si el byte menos significativo del resultado tiene un n\'umero par de bits en $1$, y vale $0$ si tiene un n\'umero impar de bits en $1$.
+    \item \textbf{Auxiliary Carry Flag (AF / AC):} Indica acarreo o pr\'estamo desde el bit $3$ hacia el bit $4$ (ajustes BCD).
+    \item \textbf{Zero Flag (ZF / ZR):} Se activa ($1$) cuando el resultado de una operaci\'on es igual a cero; vale $0$ cuando el resultado es distinto de cero.
+    \item \textbf{Sign Flag (SF / PL):} Copia el bit m\'as significativo del resultado ($0$ para positivo en complemento a dos, $1$ para negativo).
+    \item \textbf{Overflow Flag (OF / OV):} Se activa ($1$) cuando ocurre un desbordamiento aritm\'etico con signo (el resultado excede el rango representable en complemento a dos para el tama\~no de operando).
+    \item \textbf{Direction Flag (DF):} Controla el sentido de autoincremento o autodecremento en instrucciones de cadena (\texttt{MOVS}, \texttt{CMPS}, etc.).
+    \item \textbf{Interrupt Enable Flag (IF) y Trap Flag (TF):} Controlan la habilitaci\'on de interrupciones enmascarables y la ejecuci\'on paso a paso (traza).
+\end{itemize}
+
+\subsection{Comparaciones, pruebas y saltos condicionales}
+Instrucciones como \texttt{CMP destino, fuente} (que resta \texttt{fuente} de \texttt{destino} sin modificar los operandos) y \texttt{TEST destino, fuente} (que realiza un \texttt{AND} bit a bit sin modificar los operandos) actualizan las banderas de estado. A partir de ellas, las instrucciones de salto condicional eval\'uan combinaciones de banderas para decidir si transfieren el control a una etiqueta destino o contin\'uan en la siguiente instrucci\'on:
+
+\begin{itemize}
+    \item \textbf{Salto incondicional:} \texttt{JMP} transfiere siempre el control a la etiqueta indicada.
+    \item \textbf{Igualdad y signo:} \texttt{JE}/\texttt{JZ} (salta si igual / cero), \texttt{JNE}/\texttt{JNZ} (salta si no igual / no cero), \texttt{JS} (salta si negativo), \texttt{JNS} (salta si no negativo).
+    \item \textbf{Paridad y desbordamiento:} \texttt{JP}/\texttt{JPE} (salta si paridad par), \texttt{JNP}/\texttt{JPO} (salta si paridad impar), \texttt{JO} (salta si desbordamiento), \texttt{JNO} (salta si no hay desbordamiento).
+    \item \textbf{Comparaciones sin signo:} \texttt{JB}/\texttt{JNAE} (por abajo), \texttt{JNB}/\texttt{JAE} (no por abajo / encima o igual), \texttt{JBE}/\texttt{JNA} (por abajo o igual), \texttt{JNBE}/\texttt{JA} (no por abajo ni igual / encima).
+    \item \textbf{Comparaciones con signo:} \texttt{JL}/\texttt{JNGE} (menor que), \texttt{JNL}/\texttt{JGE} (no menor que / mayor o igual), \texttt{JLE}/\texttt{JNG} (menor o igual), \texttt{JNLE}/\texttt{JG} (no menor ni igual / mayor).
+\end{itemize}
+
+\section{Procedimiento}
+\textbf{Materiales y equipo utilizados:} Computadora personal con sistema operativo Windows, editor de c\'odigo (como Visual Studio Code) y ensamblador/enlazador MASM para arquitectura x86 (\texttt{.386}, \texttt{.model flat, stdcall}, \texttt{.stack 4096}, enlace con \texttt{ExitProcess}).
+
+\textbf{Pasos realizados:}
+\begin{enumerate}
+    \item Se declararon en la secci\'on \texttt{.data} las variables \texttt{contador} ($5$), \texttt{direccion} ($1$ para subir, $0$ para bajar), \texttt{ultimo} ($0$), \texttt{resultado} ($0$) y \texttt{numero} ($7$).
+    \item En el \textbf{Ejercicio 2}, se estructuraron pares de pruebas para cada instrucci\'on de salto condicional: un caso preparado para que la condici\'on se cumpla y el salto ocurra (evitando ejecutar una asignaci\'on intermedia en \texttt{BX}), y otro caso preparado para que no se cumpla y s\'i se ejecute la asignaci\'on intermedia en \texttt{BX}.
+    \item En el \textbf{Ejercicio 4}, se carg\'o \texttt{numero} en \texttt{AX}, se limpi\'o \texttt{DX} con \texttt{SUB DX, DX}, se carg\'o $2$ en \texttt{BX} y se ejecut\'o \texttt{DIV BX}. Seg\'un el residuo en \texttt{DX}, se salt\'o a \texttt{impar} (\texttt{CX = 0}) o se continu\'o en \texttt{par} (\texttt{CX = 1}), guardando finalmente \texttt{CX} en \texttt{resultado}.
+    \item En el \textbf{Ejercicio 3}, se copi\'o el valor inicial de \texttt{contador} a \texttt{ultimo} y se implement\'o un ciclo (\texttt{ciclo}) que verifica \texttt{direccion}: en \texttt{subir} suma $1$ a \texttt{contador} y cambia \texttt{direccion} a $0$ al llegar a $10$; en \texttt{bajar} resta $1$ a \texttt{contador} y cambia \texttt{direccion} a $1$ al llegar a $5$; en \texttt{mostrar} actualiza \texttt{ultimo} con \texttt{contador} y salta de vuelta a \texttt{ciclo}.
+\end{enumerate}
+
+\textbf{Condiciones experimentales y precauciones:} Las pruebas se realizaron en entorno x86 de $32$ bits plano (\texttt{flat}) con registros de $8$, $16$ y $32$ bits. Al trabajar con operaciones aritm\'eticas y ciclos infinitos en ensamblador, se debe prestar atenci\'on al tama\~no de los operandos para evitar desbordamientos no deseados y utilizar depurador o puntos de interrupci\'on al inspeccionar bucles continuos.
+
+\section{Resultados con pruebas}
+
+\subsection{Comprobaci\'on de saltos condicionales (Ejercicio 2)}
+En el bloque del Ejercicio 2, cada par de pruebas verifica si el salto ocurre (\texttt{SI SALTA}) o no ocurre (\texttt{NO SALTA}). Cuando el salto s\'i ocurre, se omite la instrucci\'on \texttt{MOV BX, ...} colocada inmediatamente despu\'es del salto; cuando no ocurre, se ejecuta dicha instrucci\'on.
+
+\begin{table}[ht]
+\centering
+\caption{Casos de prueba de saltos condicionales en \texttt{main.asm}}
+\begin{tabularx}{\textwidth}{l l X X}
+\toprule
+\textbf{Instrucci\'on} & \textbf{Condici\'on} & \textbf{Caso que S\'I salta} & \textbf{Caso que NO salta} \\
+\midrule
+\texttt{JE} / \texttt{JZ} & Igual / Cero & \texttt{AX=8}, \texttt{CMP AX,8} (iguales) & \texttt{AX=8}, \texttt{CMP AX,20} (distintos) \\
+\texttt{JNE} / \texttt{JNZ} & No igual / No cero & \texttt{AX=8}, \texttt{CMP AX,20} & \texttt{AX=8}, \texttt{CMP AX,8} \\
+\texttt{JS} & Signo negativo & \texttt{AX=-12}, \texttt{CMP AX,0} & \texttt{AX=12}, \texttt{CMP AX,0} \\
+\texttt{JNS} & Signo no negativo & \texttt{AX=12}, \texttt{CMP AX,0} & \texttt{AX=-12}, \texttt{CMP AX,0} \\
+\texttt{JP} / \texttt{JPE} & Paridad par & \texttt{AL=5} (\texttt{00000101b}), \texttt{TEST AL,AL} & \texttt{AL=11} (\texttt{00001011b}), \texttt{TEST AL,AL} \\
+\texttt{JNP} / \texttt{JPO} & Paridad impar & \texttt{AL=11} (\texttt{00001011b}), \texttt{TEST AL,AL} & \texttt{AL=5} (\texttt{00000101b}), \texttt{TEST AL,AL} \\
+\texttt{JO} & Overflow con signo & \texttt{AX=32767}, \texttt{ADD AX,1} & \texttt{AL=60}, \texttt{ADD AL,20} \\
+\texttt{JNO} & Sin overflow & \texttt{AL=60}, \texttt{ADD AL,20} & \texttt{AL=127}, \texttt{ADD AL,1} \\
+\texttt{JB} / \texttt{JNAE} & Abajo (sin signo) & \texttt{AX=2}, \texttt{CMP AX,9} ($2 < 9$) & \texttt{AX=9}, \texttt{CMP AX,2} ($9 \ge 2$) \\
+\texttt{JNB} / \texttt{JAE} & No abajo (sin signo) & \texttt{AX=9}, \texttt{CMP AX,2} & \texttt{AX=2}, \texttt{CMP AX,9} \\
+\texttt{JBE} / \texttt{JNA} & Abajo o igual & \texttt{AX=7}, \texttt{CMP AX,7} ($7 = 7$) & \texttt{AX=15}, \texttt{CMP AX,7} \\
+\texttt{JNBE} / \texttt{JA} & Encima (sin signo) & \texttt{AX=15}, \texttt{CMP AX,7} ($15 > 7$) & \texttt{AX=7}, \texttt{CMP AX,7} \\
+\texttt{JL} / \texttt{JNGE} & Menor (con signo) & \texttt{AX=-8}, \texttt{CMP AX,6} ($-8 < 6$) & \texttt{AX=8}, \texttt{CMP AX,6} ($8 \ge 6$) \\
+\texttt{JNL} / \texttt{JGE} & Mayor o igual & \texttt{AX=8}, \texttt{CMP AX,6} ($8 \ge 6$) & \texttt{AX=-8}, \texttt{CMP AX,6} \\
+\texttt{JLE} / \texttt{JNG} & Menor o igual & \texttt{AX=-8}, \texttt{CMP AX,6} ($-8 \le 6$) & \texttt{AX=20}, \texttt{CMP AX,6} \\
+\texttt{JNLE} / \texttt{JG} & Mayor (con signo) & \texttt{AX=20}, \texttt{CMP AX,6} ($20 > 6$) & \texttt{AX=-8}, \texttt{CMP AX,6} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Determinaci\'on de par o impar (Ejercicio 4)}
+Con \texttt{numero = 7}:
+\begin{enumerate}
+    \item \texttt{MOV AX, numero} carga $7$ en \texttt{AX}; \texttt{SUB DX, DX} establece \texttt{DX = 0}; \texttt{MOV BX, 2} carga el divisor $2$.
+    \item \texttt{DIV BX} divide $7$ entre $2$, obteniendo cociente \texttt{AX = 3} y residuo \texttt{DX = 1}.
+    \item \texttt{CMP DX, 0} compara el residuo con $0$; como \texttt{DX = 1}, \texttt{JNE impar} salta a la etiqueta \texttt{impar}.
+    \item En \texttt{impar} se asigna \texttt{CX = 0}, y en \texttt{guardar} se almacena \texttt{resultado = 0} (si \texttt{DX} hubiera sido $0$, \texttt{par} habr\'ia asignado \texttt{CX = 1} y \texttt{resultado = 1}).
+\end{enumerate}
+
+\subsection{Contador ascendente-descendente de $5$ a $10$ (Ejercicio 3)}
+El contador inicia en \texttt{contador = 5} y \texttt{direccion = 1}, copiando primero $5$ a \texttt{ultimo}. En cada iteraci\'on de \texttt{ciclo}:
+\begin{itemize}
+    \item Cuando \texttt{direccion = 1}, \texttt{subir} incrementa \texttt{contador} en $1$ mediante \texttt{ADD contador, 1}. Al alcanzar $10$, \texttt{CMP contador, 10} activa la condici\'on de igualdad, por lo que no salta a \texttt{mostrar} y cambia \texttt{direccion} a $0$ para iniciar el descenso.
+    \item Cuando \texttt{direccion = 0}, \texttt{bajar} decrementa \texttt{contador} en $1$ mediante \texttt{SUB contador, 1}. Al alcanzar $5$, \texttt{CMP contador, 5} activa la condici\'on de igualdad y cambia \texttt{direccion} a $1$ para iniciar el ascenso nuevamente.
+    \item En \texttt{mostrar}, el valor actual de \texttt{contador} se mueve a \texttt{AX} y a \texttt{ultimo}, y \texttt{JMP ciclo} repite la secuencia $5 \to 6 \to 7 \to 8 \to 9 \to 10 \to 9 \to 8 \to 7 \to 6 \to 5 \dots$ indefinidamente.
+\end{itemize}
+
+\section{Conclusiones}
+La pr\'actica permiti\'o verificar c\'omo el estado de las banderas en MASMx86 determina la ejecuci\'on de los saltos condicionales tanto en escenarios favorables como en escenarios donde el salto no se toma. Asimismo, se comprob\'o que operaciones aritm\'eticas b\'asicas (\texttt{MOV}, \texttt{ADD}, \texttt{SUB}, \texttt{DIV}, \texttt{CMP}) combinadas con saltos permiten implementar l\'ogica condicional y ciclos de control de l\'imites sin recurrir a estructuras de alto nivel.
+
+En relaci\'on con los objetivos planteados, se cubrieron los cuatro puntos de la pr\'actica mediante la descripci\'on de banderas, la comprobaci\'on de saltos y la implementaci\'on del contador bidireccional y la verificaci\'on de paridad.
+
+Como limitaci\'on del c\'odigo implementado en \texttt{main.asm}, el bloque del Ejercicio 3 termina en un salto incondicional \texttt{JMP ciclo} sin salida hacia \texttt{INVOKE ExitProcess, 0}, y el resultado del Ejercicio 4 se almacena en memoria (\texttt{resultado}) y registros (\texttt{CX}) sin incluir una rutina de impresi\'on en consola. Como \'area de mejora para pr\'acticas posteriores, se puede integrar una rutina de salida por consola o un mecanismo de parada controlada para observar los valores en ejecuci\'on continua con mayor facilidad.
+
+\end{document}

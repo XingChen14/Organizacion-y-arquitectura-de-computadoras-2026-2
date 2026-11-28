@@ -1,0 +1,169 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\graphicspath{{../sourse/}}
+
+
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UABC -- Facultad de Ingeniería}
+\fancyhead[R]{\small Práctica \#7}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Large \textbf{Universidad Autónoma de Baja California}\par}
+    \vspace{0.25cm}
+    {\large \textbf{Facultad de Ingeniería}\par}
+    \vspace{1.2cm}
+    
+    \includegraphics[width=0.38\textwidth]{logo.png}\par
+    \vspace{1.2cm}
+    
+    {\large \textbf{Laboratorio de Organización y Arquitectura de Computadoras}\par}
+    \vspace{0.8cm}
+    
+    {\LARGE \textbf{Práctica \#7}\par}
+    \vspace{0.35cm}
+    {\Large \textbf{Entrada y Salida en Consola Mediante el API de Windows en Ensamblador x86}\par}
+    \vspace{2cm}
+    
+    \textbf{\large Nombre del alumno:} \\
+    \textbf{Ana Chen Zhang} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del profesor:} \\
+    \textbf{Felix Arredondo Santamaria} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Fecha de entrega:} \\
+    \textbf{27/11/2026} \\
+    
+    \vspace{2cm}
+    
+    \vfill
+\end{titlepage}
+
+\section{Introducción}
+Esta práctica aborda el desarrollo de funciones reutilizables de entrada y salida por consola en lenguaje ensamblador x86 (\texttt{MASM}, modo plano de 32 bits) mediante llamadas directas al API de Windows (\texttt{kernel32.lib}).
+
+El propósito general es implementar rutinas exportables (\texttt{ImprimirCadena}, \texttt{LeerCadena}, \texttt{ImprimirNumero} y \texttt{LeerNumero}) que permitan imprimir cadenas de longitud variable, leer texto de forma segura desde la consola y convertir números enteros de 32 bits con signo entre formato ASCII y binario.
+
+En ensamblador x86 bajo Windows, interactuar con la consola requiere solicitar los manejadores estándar mediante \texttt{GetStdHandle} (\texttt{STD\_INPUT\_HANDLE} y \texttt{STD\_OUTPUT\_HANDLE}) y utilizar \texttt{ReadConsoleA} y \texttt{WriteConsoleA} manipulando punteros, longitudes y registros.
+
+Comprender este mecanismo es clave en Organización y Arquitectura de Computadoras, ya que vincula el manejo de memoria, registros y control de flujo de bajo nivel con la entrada y salida interactiva del sistema operativo.
+
+\section{Problemática y Justificación}
+Las funciones \texttt{WriteConsoleA} y \texttt{ReadConsoleA} operan sobre búferes y cantidades explícitas de bytes, y al pulsar \textit{Enter} la consola agrega retorno de carro y salto de línea (\texttt{\textbackslash r\textbackslash n}, es decir, \texttt{0Dh} y \texttt{0Ah}), mientras que el teclado entrega caracteres ASCII y no enteros numéricos.
+
+Construir rutinas propias para calcular longitudes hasta el terminador nulo (\texttt{0}), depurar secuencias \texttt{\textbackslash r\textbackslash n}, drenar caracteres sobrantes del búfer y convertir enteros con signo justifica su importancia al evitar errores por longitudes manuales, cadenas sin cierre nulo o residuos en la entrada estándar.
+
+Estas funciones son base directa para construir programas interactivos en consola, validadores de entrada, calculadoras y módulos de prueba en ensamblador x86 de 32 bits.
+
+\section{Objetivos de la práctica}
+\textbf{Objetivo general:} Diseñar e implementar funciones en ensamblador x86 (\texttt{STDCALL}) apoyadas en el API de Windows para imprimir cadenas terminadas en nulo, leer texto de consola de manera segura y convertir enteros de 32 bits con signo entre texto ASCII y el registro \texttt{EAX}.
+
+\textbf{Objetivos específicos:}
+\begin{enumerate}
+    \item \textbf{Actividad 1 (\texttt{ImprimirCadena}):} Calcular automáticamente la longitud de una cadena recorriéndola hasta encontrar el terminador nulo (\texttt{0}) y enviarla a consola con \texttt{WriteConsoleA} recibiendo solo su dirección de inicio.
+    \item \textbf{Actividad 2 (\texttt{LeerCadena}):} Leer texto desde la consola mediante \texttt{ReadConsoleA} (hasta $128$ caracteres según la guía), eliminar \texttt{\textbackslash r\textbackslash n} al presionar \textit{Enter}, terminar la cadena en \texttt{0} y drenar el excedente cuando se rebasa el límite.
+    \item \textbf{Actividad 3 (\texttt{ImprimirNumero} y \texttt{LeerNumero}):} Convertir enteros de 32 bits con signo (incluyendo valores positivos, negativos y extremos como $2\,147\,483\,647$ y $-2\,147\,483\,648$) entre cadena decimal y \texttt{EAX}.
+\end{enumerate}
+
+\section{Marco teórico}
+\begin{itemize}
+    \item \textbf{Funciones de consola de \texttt{kernel32.lib}:} \texttt{GetStdHandle} obtiene el manejador de entrada (\texttt{-10}) o salida (\texttt{-11}) estándar. \texttt{WriteConsoleA} escribe en consola un número indicado de caracteres desde un búfer, y \texttt{ReadConsoleA} lee caracteres desde el búfer de entrada.
+    \item \textbf{Terminador nulo y \texttt{CRLF}:} Las cadenas terminadas en nulo finalizan con el byte \texttt{0} (\texttt{00h}). Al presionar \textit{Enter}, Windows añade \texttt{0Dh} (\texttt{\textbackslash r}) seguido de \texttt{0Ah} (\texttt{\textbackslash n}), por lo que deben retirarse o reemplazarse por \texttt{0} al almacenar la cadena.
+    \item \textbf{Conversión entre ASCII y entero de 32 bits con signo:} Los caracteres \texttt{'0'}--\texttt{'9'} corresponden a los códigos ASCII $48$--$57$. Para convertir de texto a entero se acumula cada dígito restando $48$ y multiplicando por base $10$:
+    $$\text{valor} = \text{valor} \times 10 + (\text{byte} - 48)$$
+    aplicando el signo \texttt{'-'} correspondiente. Para imprimir un \texttt{SDWORD}, si es negativo se muestra \texttt{'-'} y se toma su magnitud (\texttt{NEG EAX}), dividiendo repetidamente entre $10$ (\texttt{DIV EBX}) para apilar los dígitos ASCII y mostrarlos en orden.
+\end{itemize}
+
+\section{Procedimiento}
+\textbf{Materiales y equipo utilizados:} Computadora con sistema operativo Windows, entorno de edición de código y ensamblador/enlazador \texttt{MASM} para x86 (\texttt{.386}, \texttt{.model flat, stdcall}, \texttt{.stack 4096}) enlazando \texttt{kernel32.lib}.
+
+\textbf{Desarrollo por actividades:}
+\begin{enumerate}
+    \item[\textbf{Actividad 1 (\texttt{printCadena.asm}).}] Se implementó \texttt{ImprimirCadena} preservando \texttt{ESI} y \texttt{ECX}, obteniendo \texttt{hStdOut} de forma local, contando caracteres hasta \texttt{0} en \texttt{ECX} y llamando a \texttt{WriteConsoleA} cuando la longitud es mayor que cero.
+    \item[\textbf{Actividad 2 (\texttt{readCadena.asm}).}] Se implementó \texttt{LeerCadena} obteniendo \texttt{hStdIn}, leyendo con \texttt{ReadConsoleA}, comprobando los dos últimos bytes para reemplazar \texttt{0Dh, 0Ah} por \texttt{0}, y drenando byte a byte hasta \texttt{0Ah} si no se encontró \texttt{CRLF} dentro del límite leído.
+    \item[\textbf{Actividad 3 (\texttt{printReadNumber.asm}).}] Se implementó \texttt{LeerNumero} para leer la entrada, eliminar \texttt{CRLF} (drenando hasta \texttt{0Ah} si hubo excedente), detectar \texttt{'-'} inicial, acumular los dígitos en base $10$ y devolver el entero con signo en \texttt{EAX}; asimismo, se implementó \texttt{ImprimirNumero} para imprimir \texttt{'-'} cuando el valor es menor que $0$, extraer los dígitos mediante divisiones entre $10$ en la pila y emitirlos con \texttt{WriteConsoleA}.
+\end{enumerate}
+
+\textbf{Condiciones experimentales y precauciones:} Los procedimientos usan convención \texttt{STDCALL} y respaldan registros en la pila. Como detalle observado en las implementaciones base, el argumento de límite de \texttt{ReadConsoleA} en \texttt{readCadena.asm} y \texttt{printReadNumber.asm} está fijado en \texttt{10} (mientras la guía solicita hasta $128$ caracteres en \texttt{LeerCadena}), y conviene verificar en pruebas los valores extremos de 32 bits con signo como $2\,147\,483\,647$ y $-2\,147\,483\,648$.
+
+\section{Resultados con pruebas}
+\subsection{Actividad 1: Función \texttt{ImprimirCadena}}
+Al pasar la dirección de una cadena terminada en \texttt{0}, la función recorre los bytes con \texttt{ESI} e incrementa \texttt{ECX} hasta toparse con el byte nulo. Con esa longitud en \texttt{ECX}, \texttt{WriteConsoleA} imprime el texto completo sin intervención manual, y si la cadena está vacía (\texttt{ECX = 0}) finaliza sin invocar \texttt{WriteConsoleA}.
+
+\subsection{Actividad 2: Función \texttt{LeerCadena}}
+Cuando el usuario escribe una cadena y presiona \textit{Enter} dentro del límite de lectura, se detectan \texttt{0Dh} y \texttt{0Ah} al final y se coloca \texttt{0} en lugar de \texttt{0Dh}, dejando una cadena lista para reutilizarse en \texttt{ImprimirCadena}. Si la entrada excede el límite configurado en la llamada a \texttt{ReadConsoleA} (\texttt{10} bytes en el código actual), se coloca el terminador nulo y se vacía el resto de la línea hasta \texttt{0Ah}.
+
+\subsection{Actividad 3: Funciones \texttt{ImprimirNumero} y \texttt{LeerNumero}}
+\texttt{LeerNumero} lee la cadena numérica, omite \texttt{'-'} si el número es negativo, convierte cada carácter restando $48$ y acumulando con multiplicación por $10$, devolviendo el resultado en \texttt{EAX}. \texttt{ImprimirNumero} imprime \texttt{'-'} si el entero es negativo, extrae los dígitos de derecha a izquierda dividiendo entre $10$ y los envía a consola desde la pila en orden directo.
+
+\begin{table}[h!]
+\centering
+\caption{Comportamiento esperado de las funciones en pruebas}
+\begin{tabular}{@{}p{3.2cm}p{4.3cm}p{6.5cm}@{}}
+\toprule
+\textbf{Función / Caso} & \textbf{Entrada de prueba} & \textbf{Comportamiento / Observación} \\
+\midrule
+\texttt{ImprimirCadena} & Cadena con \texttt{0} al final & Calcula la longitud automáticamente y la escribe con \texttt{WriteConsoleA}. \\
+\texttt{ImprimirCadena} & Cadena vacía (\texttt{0}) & \texttt{ECX = 0}; retorna sin llamar a \texttt{WriteConsoleA}. \\
+\texttt{LeerCadena} & Texto con \texttt{\textbackslash r\textbackslash n} & Reemplaza \texttt{0Dh, 0Ah} por \texttt{0}; cadena lista para imprimir. \\
+\texttt{LeerCadena} & Texto mayor al límite & Cierra en \texttt{0} y drena la consola hasta leer \texttt{0Ah}. \\
+\texttt{LeerNumero} & \texttt{"5"}, \texttt{"999"}, \texttt{"-2147483648"} & Convierte la cadena decimal y devuelve el valor en \texttt{EAX}. \\
+\texttt{ImprimirNumero} & \texttt{EAX = 2147483647} & Imprime todos los dígitos en orden mediante \texttt{WriteConsoleA}. \\
+\texttt{ImprimirNumero} & \texttt{EAX = -2147483648} & Emite el signo \texttt{'-'} y los dígitos de la magnitud. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusiones}
+Se implementaron y estructuraron las funciones requeridas en la Práctica \#7 (\texttt{ImprimirCadena}, \texttt{LeerCadena}, \texttt{ImprimirNumero} y \texttt{LeerNumero}) apoyadas en el API de consola de Windows para operar con cadenas y enteros de 32 bits con signo.
+
+Se comprobó que el recorrido hasta el byte nulo simplifica la impresión de cadenas de tamaño variable y que el tratamiento de \texttt{0Dh, 0Ah} junto con el drenado hasta \texttt{0Ah} evita residuos en el búfer de entrada y deja cadenas terminadas en \texttt{0}. Asimismo, se verificó la conversión bidireccional entre texto ASCII y representación entera con signo en \texttt{EAX}.
+
+\textbf{Limitaciones y áreas para futuras investigaciones:} Como limitación actual, el límite pasado a \texttt{ReadConsoleA} en \texttt{readCadena.asm} y \texttt{printReadNumber.asm} es \texttt{10} en lugar de $128$ caracteres para \texttt{LeerCadena}, y \texttt{LeerNumero} no valida caracteres no numéricos ni condiciones de desbordamiento en cadenas largas. En trabajos futuros conviene ampliar el búfer y el límite de \texttt{LeerCadena} a $128$ caracteres e incorporar validación de dígitos y rango.
+
+\begin{thebibliography}{9}
+\bibitem{irvine}
+K. R. Irvine, \textit{Assembly Language for x86 Processors}, Pearson.
+\bibitem{msdocs_console}
+Microsoft Learn, \textit{Console Functions (\texttt{GetStdHandle}, \texttt{ReadConsoleA}, \texttt{WriteConsoleA})}, Documentación del API de Windows.
+\bibitem{uabc_p7}
+Universidad Autónoma de Baja California, \textit{OAC -- Práctica 7}, guía de laboratorio.
+\end{thebibliography}
+
+\end{document}

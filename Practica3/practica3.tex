@@ -1,0 +1,252 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\setlength{\headheight}{13.59999pt}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\graphicspath{{../sourse/}}
+
+
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UABC -- Facultad de Ingeniería}
+\fancyhead[R]{\small Práctica \#3}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\usepackage{graphicx}
+
+\newcommand{\diagramabloques}[2]{%
+    \begin{center}
+        \IfFileExists{#1}{%
+            \includegraphics[width=0.94\linewidth,height=7cm,keepaspectratio]{#1}%
+        }{%
+            \fbox{\parbox[c][6cm][c]{0.9\linewidth}{\centering
+                Espacio para el diagrama de bloques\\[0.4em]
+                \texttt{\detokenize{#1}}}}%
+        }\par\smallskip
+        {\small #2\par}
+    \end{center}%
+}
+
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Large \textbf{Universidad Autónoma de Baja California}\par}
+    \vspace{0.25cm}
+    {\large \textbf{Facultad de Ingeniería}\par}
+    \vspace{1.2cm}
+    
+    \includegraphics[width=0.38\textwidth]{logo.png}\par
+    \vspace{1.2cm}
+    
+    {\large \textbf{Laboratorio de Organización y Arquitectura de Computadoras}\par}
+    \vspace{0.8cm}
+    
+    {\LARGE \textbf{Práctica \#3}\par}
+    \vspace{0.35cm}
+    {\Large \textbf{Arquitectura de sistemas computacionales}\par}
+    \vspace{2cm}
+    
+    \textbf{\large Nombre del alumno:} \\
+    \textbf{Ana Chen Zhang} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del profesor:} \\
+    \textbf{Felix Arredondo Santamaria} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Fecha de entrega:} \\
+    \textbf{27/11/2026} \\
+    
+    \vspace{2cm}
+    
+    \vfill
+\end{titlepage}
+
+\section{Introducción}
+La Práctica 3 de Organización y Arquitectura de Computadoras estudia cómo se organizan el procesamiento, la memoria y la entrada y salida en tres tipos de sistemas: microcontroladores, computadoras de placa única y procesadores digitales de señales. Para compararlos, se revisan diagramas de bloques de fabricantes que muestran tanto los componentes principales como las conexiones entre ellos.
+
+El objetivo es identificar en ocho ejemplos la unidad de procesamiento, la memoria, la entrada y salida y la interconexión. A partir de la relación entre el procesador y la memoria, se justifica la clasificación de cada arquitectura hasta donde lo permite la documentación. \cite{guia}
+
+\section{Microcontroladores, computadoras de placa única y DSP}
+
+\noindent\textbf{Microcontrolador (MCU).} Circuito integrado con CPU, memoria y periféricos como puertos digitales, temporizadores y convertidores analógico-digitales. Se usa en tareas de control embebido, por ejemplo, para leer sensores y ajustar la velocidad de un motor.
+
+\noindent\textbf{Computadora de placa única (SBC).} Computadora cuyos componentes principales están montados en una sola tarjeta. La placa incorpora un procesador, memoria e interfaces para conectar dispositivos. Puede contar con almacenamiento integrado y ejecutar un sistema operativo como Linux.
+
+\noindent\textbf{Procesador digital de señales (DSP).} Procesador especializado en operar sobre muestras digitales. Sus unidades de cálculo y rutas de acceso a datos favorecen operaciones repetitivas, como la multiplicación y acumulación que se utiliza en filtros de audio.
+
+\section{Selección de diagramas de bloques}
+
+\begin{itemize}
+    \item \textbf{MCU.} Motorola MC68HC912DT128A, figura 1-1 \cite{motorola}. Microchip ATmega328P, figura 7-1 \cite{avr}. STMicroelectronics STM32F103C8, figura 1 de la hoja de datos de la familia \cite{stm}.
+    \item \textbf{SBC.} BeagleBone Black (figura 6.1) \cite{beagle}, SAMA5D3 Xplained (figura 4-39) \cite{xplained} y SAM9X60-EK (figura 3-1) \cite{sam9ek}.
+    \item \textbf{DSP.} Microsemi ZL38051, diagrama del dispositivo en la página 3 \cite{zl}. Texas Instruments TMS320C5515, figura 1-1 \cite{ti-dsp}.
+\end{itemize}
+
+\clearpage
+\section{Identificación de componentes en los diagramas de bloques}
+
+En cada diagrama se identifican cuatro funciones: procesamiento, memoria,
+entrada/salida (E/S) e interconexión. Los colores utilizados son azul para
+procesamiento, rojo para memoria, verde para E/S y naranja para interconexión.
+
+\noindent\begin{minipage}{\linewidth}
+\subsection{MCU Motorola MC68HC912DT128A}
+\diagramabloques{sourse//MC68HC12 Block Diagram.jpg}
+    {Fuente: Motorola, figura 1-1 \cite{motorola}.}
+\textbf{Procesamiento:} CPU12 de 16 bits.\par
+\textbf{Memoria:} 128 KB de Flash EEPROM, 8 KB de RAM y 2 KB de EEPROM.\par
+\textbf{E/S:} Puertos paralelos, módulos ATD, SCI, SPI y CAN.\par
+\textbf{Interconexión:} Bus multiplexado de direcciones y datos
+(\textit{Multiplexed Address/Data Bus}).
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Microprocesador embebido Intel386 EX}
+\diagramabloques{sourse//INTEL386 Block Diagram.jpg}
+    {Fuente: Intel, figura 1 de \texttt{INTEL386.PDF}.}
+\textbf{Procesamiento:} Bloque \textit{Processor Core}.\par
+\textbf{Memoria:} La DRAM es externa. El bloque
+\textit{DRAM Refresh Control Unit} controla su refresco.\par
+\textbf{E/S:} Puertos de E/S y módulos de comunicación serial
+síncrona y asíncrona.\par
+\textbf{Interconexión:} Buses \textit{Address} y \textit{Data},
+conectados a la unidad \textit{Bus Interface Unit}.
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Microprocesador Texas Instruments AM3359}
+\diagramabloques{sourse//AM3359 Block Diagram.jpg}
+    {Fuente: Texas Instruments, figura 1-1 \cite{ti-am}.}
+\textbf{Procesamiento:} Núcleo Arm Cortex-A8 y unidades auxiliares PRU.\par
+\textbf{Memoria:} Cachés L1 y L2, ROM y RAM internas, y RAM compartida.
+El bloque \textit{Memory interface} conecta memorias externas.\par
+\textbf{E/S:} UART, SPI, I\textsuperscript{2}C, CAN, USB, EMAC y GPIO.\par
+\textbf{Interconexión:} Bloque \textit{L3/L4 interconnect}.
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Microprocesador Atmel SAMA5D3}
+\diagramabloques{sourse//SAMA5D3 Block Diagram.jpg}
+    {Fuente: Atmel, figura 2-1 \cite{sama5}.}
+\textbf{Procesamiento:} Núcleo Arm Cortex-A5.\par
+\textbf{Memoria:} Cachés \textit{ICache} y \textit{DCache}, ROM,
+SRAM0 y SRAM1. La interfaz DDR2/LPDDR2 comunica el chip con la
+memoria externa.\par
+\textbf{E/S:} USB, GMAC, EMAC, LCD, USART, SPI y ADC.\par
+\textbf{Interconexión:} Bloques \textit{Multi-Layer Matrix}
+y \textit{Peripheral Bridge}.
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Microprocesador Microchip SAM9X60 SiP}
+\diagramabloques{sourse//SAM9X60 Block Diagram.jpg}
+    {Fuente: Microchip, figura 4-1 \cite{sam9sip}.}
+\textbf{Procesamiento:} Núcleo Arm926EJ-S.\par
+\textbf{Memoria:} ROM, SRAM0 y SRAM1, además de DDR2 SDRAM
+o SDR-SDRAM integrada en el encapsulado, según la versión.\par
+\textbf{E/S:} FLEXCOM, HS USB, EMAC, ADC y PIO.\par
+\textbf{Interconexión:} Matriz \textit{Multi-Layer AHB MATRIX}
+y buses \textit{Peripheral Bus 0} y \textit{Peripheral Bus 1}.
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Códec de audio Analog Devices AD1981BL}
+\diagramabloques{sourse//ADSP-1981BL Block Diagram.jpg}
+    {Fuente: Analog Devices, diagrama funcional de
+    \texttt{ADSP-1981BL.PDF}.}
+\textbf{Procesamiento:} Bloque \textit{CODEC CORE}, con convertidores
+ADC y DAC y funciones de ecualización.\par
+\textbf{Memoria:} Bloque \textit{EQ CORE STORAGE} y registros de
+control AC'97. El diagrama muestra almacenamiento especializado.\par
+\textbf{E/S:} Entradas de micrófono y línea, salidas de línea y
+auriculares, y salida digital S/PDIF.\par
+\textbf{Interconexión:} Interfaz AC'97 hacia el anfitrión y líneas
+internas entre los bloques de audio y control.
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Procesador de audio Microsemi ZL38051}
+\diagramabloques{sourse//ZL38051 Block Diagram.jpg}
+    {Fuente: Microsemi, página 3 \cite{zl}.}
+\textbf{Procesamiento:} Bloques \textit{Audio Processor} y
+\textit{Hardware Accelerators}.\par
+\textbf{Memoria:} Bloque \textit{Integrated Memory} y conexión
+para una memoria Flash externa opcional.\par
+\textbf{E/S:} Entradas de micrófonos digitales, salidas DAC,
+I\textsuperscript{2}S/TDM, GPIO y UART.\par
+\textbf{Interconexión:} Enlaces internos entre bloques, interfaz
+\textit{Slave SPI/I2C} para el control desde el anfitrión e
+interfaz \textit{Master SPI} para la Flash externa.
+\end{minipage}
+
+\clearpage
+\section{Clasificación y justificación de la arquitectura}
+
+En la arquitectura \textit{von Neumann}, las instrucciones y los datos comparten el espacio de memoria y la vía de acceso. En \textit{Harvard}, las memorias y sus buses se separan. En \textit{Harvard modificada}, el núcleo mantiene rutas o cachés separadas para instrucciones y datos, con recursos compartidos en otro nivel del sistema. El tipo de equipo (MCU, SBC o DSP) y la organización de la memoria describen aspectos distintos.
+
+\begin{description}
+    \item[MC68HC912DT128A.] Organización de tipo von Neumann. La Flash, la RAM y la EEPROM se ubican en el mapa de memoria del CPU12 y se acceden mediante sus buses de direcciones y datos. La separación física entre chips o bloques de memoria cumple funciones de almacenamiento y persistencia. \cite{motorola}
+    \item[ATmega328P.] Harvard. El AVR usa memorias y buses separados para instrucciones y datos. La Flash alimenta la ruta de instrucciones y el bus de datos comunica el núcleo con la SRAM y los periféricos. \cite{avr}
+    \item[STM32F103C8.] Harvard modificada. El Cortex-M3 tiene interfaces separadas para instrucciones y datos, que forman parte de un mapa de memoria común. La matriz AHB comunica el núcleo con la memoria y los periféricos del MCU. \cite{stm,arm}
+    \item[BeagleBone Black.] Harvard modificada en el Cortex-A8. El núcleo distingue la caché L1 de instrucciones de la caché L1 de datos y cuenta con una caché L2 unificada. La DDR3L de la placa sirve como memoria principal compartida. \cite{beagle,ti-am}
+    \item[SAMA5D3 Xplained.] Harvard modificada en el Cortex-A5. El SAMA5D36 separa las cachés de instrucciones y datos, con DDR2 como memoria principal de la placa. \cite{xplained,sama5}
+    \item[SAM9X60-EK.] Harvard modificada en el Arm926EJ-S. El núcleo tiene cachés separadas para instrucciones y datos y la placa emplea DDR2 como memoria principal compartida. \cite{sam9ek,sam9sip}
+    \item[ZL38051.] Procesamiento especializado de audio. El diagrama documenta el procesador, la memoria integrada y los aceleradores, pero el fabricante no detalla las rutas internas de instrucciones y datos. La clasificación entre Harvard y von Neumann queda indeterminada con esa fuente. \cite{zl}
+    \item[TMS320C5515.] Harvard modificada. El C55x dispone de un bus para instrucciones, tres de lectura de datos y dos de escritura. La memoria se presenta en un mapa unificado. Esta organización permite acceder a varios operandos en paralelo. \cite{ti-dsp}
+\end{description}
+
+\section*{Conclusiones}
+
+La comparación permitió localizar las mismas cuatro funciones básicas en equipos con distintos grados de integración. Los MCU concentran CPU, memoria y periféricos en un circuito. Las SBC distribuyen esas funciones entre los componentes de una placa. Los DSP organizan sus unidades de cálculo e interfaces alrededor del procesamiento de señales.
+
+La arquitectura se justificó mediante los buses, las cachés y el mapa de memoria de cada procesador. Los casos del AVR y del Cortex-A8 muestran cómo la separación de instrucciones y datos puede darse en niveles distintos. En el ZL38051, el diagrama funcional permite identificar los bloques básicos, mientras que la clasificación de su memoria requiere documentación interna adicional.
+
+\renewcommand{\refname}{Referencias}
+\begin{thebibliography}{99}
+    \bibitem{guia} Universidad Autónoma de Baja California. \textit{Práctica 3. Arquitectura de sistemas computacionales}. OAC 2023-2.
+    \bibitem{motorola} Motorola. \textit{M68HC12 Microcontrollers Technical Data}. MC912DT128A/D, rev. 4. Figura 1-1 y sección 6.7. Archivo \texttt{MC68HC12.PDF}.
+    % https://www.microchip.com/content/dam/mchp/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf
+    \bibitem{avr} Microchip Technology. \textit{ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet}. DS40002061B. Sección 7.1 y figura 7-1.
+    % https://www.st.com/resource/en/datasheet/stm32f103v8.pdf
+    \bibitem{stm} STMicroelectronics. \textit{STM32F103x8, STM32F103xB Datasheet}. DS5319. Figura 1.
+    % https://docs.beagleboard.org/beaglebone-black.pdf
+    \bibitem{beagle} BeagleBoard.org. \textit{BeagleBone Black System Reference Manual}. Figura 6.1.
+    % https://ww1.microchip.com/downloads/en/DeviceDoc/SAMA5D3-Xplained-Evaluation-Kit-User-Guide-50002884A.pdf
+    \bibitem{xplained} Microchip Technology. \textit{SAMA5D3 Xplained Evaluation Kit User's Guide}. DS50002884A. Figura 4-39.
+    % https://ww1.microchip.com/downloads/en/DeviceDoc/SAM9X60-EK-UG-DS50002907A.pdf
+    \bibitem{sam9ek} Microchip Technology. \textit{SAM9X60-EK User's Guide}. DS50002907A. Figura 3-1.
+    \bibitem{zl} Microsemi. \textit{ZL38051 Product Brief}. Página 3. Archivo \texttt{ZL38051.PDF}.
+    % https://www.ti.com/lit/ds/symlink/tms320c5515.pdf
+    \bibitem{ti-dsp} Texas Instruments. \textit{TMS320C5515 Fixed-Point Digital Signal Processor}. SPRS645F. Figura 1-1 y secciones 2.2 y 2.3.
+    \bibitem{arm} Arm. \textit{Cortex-M3 Processor Datasheet}. Especificación de la interfaz de buses.
+    \bibitem{ti-am} Texas Instruments. \textit{AM335x Arm Cortex-A8 Microprocessors}. SPRS717. Subsistema MPU y figura 1-1. Archivo \texttt{AM3359.PDF}.
+    \bibitem{sama5} Atmel. \textit{SAMA5D3 Series Preliminary Summary Datasheet}. Características del procesador y figura 2-1. Archivo \texttt{SAMA5D3.PDF}.
+    \bibitem{sam9sip} Microchip Technology. \textit{SAM9X60 SIP Datasheet}. DS60001580C. Características de la CPU y figura 4-1. Archivo \texttt{SAM9X60.PDF}.
+\end{thebibliography}
+
+\end{document}

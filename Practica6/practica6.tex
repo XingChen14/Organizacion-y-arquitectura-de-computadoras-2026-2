@@ -1,0 +1,150 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{../sourse/}}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{lipsum} % paquete para texto de relleno
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UABC -- Facultad de Ingeniería}
+\fancyhead[R]{\small Práctica \#6}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+% PORTADA
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    \textbf{\large Universidad Autónoma de Baja California}\\
+    \textbf{\large Facultad de Ingeniería}\\
+    \includegraphics[width=0.3\textwidth]{logo.png} 
+    
+    \textbf{\large Laboratorio de Organización y arquitectura de computadoras}\\
+        \vspace{2cm}
+    \textbf{\Huge Práctica \# 6} \\
+    \textbf{\LARGE Ciclos en Ensamblador x86, Instrucción LOOP y Manejo de Arreglos} \\
+    
+    \vspace{2cm}
+    
+    \textbf{\large Nombre del alumno:} \\
+    \textbf{Ana Chen Zhang} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del profesor:} \\
+    \textbf{Felix Arredondo Santamaria} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Fecha de entrega:} \\
+    \textbf{27/11/2026} \\
+    
+    \vspace{2cm}
+    
+    \vfill
+
+\end{titlepage}
+
+\section{Introducci\'on}
+Los ciclos o bucles constituyen una de las estructuras de control m\'as utilizadas en la programaci\'on de bajo nivel para repetir secuencias de instrucciones de forma controlada. En la arquitectura x86, la ejecuci\'on repetitiva puede implementarse combinando registros contadores, comparaciones y saltos condicionales o incondicionales, o bien mediante la instrucci\'on dedicada \texttt{LOOP}.
+
+El prop\'osito de esta pr\'actica es comprobar el funcionamiento de la instrucci\'on \texttt{LOOP}, combinar ciclos con saltos condicionales, traducir estructuras de alto nivel (\texttt{for}, \texttt{while} y \texttt{do-while}) a ensamblador, calcular el factorial de $10$, sintetizar los fundamentos del Cap\'itulo 4 de *Assembly Language for x86 Processors*, recorrer una cadena mediante \texttt{LOOP} usando su longitud calculada en tiempo de ensamblado y ordenar un arreglo num\'erico de forma ascendente.
+
+Dominar estas t\'ecnicas en Organizaci\'on y Arquitectura de Computadoras (OAC) permite comprender c\'omo se gestionan iteraciones, acumuladores, direcciones de memoria y recorridos de estructuras contiguas a nivel de hardware.
+
+\section{Problem\'atica y Justificaci\'on}
+Al trasladar estructuras repetitivas y recorridos de arreglos al lenguaje ensamblador, surgen errores comunes como inicializar incorrectamente el contador \texttt{ECX}, omitir condiciones de salida anticipada, confundir el desplazamiento en bytes entre elementos de distinto tama\~no (\texttt{BYTE} frente a \texttt{DWORD}) o calcular mal los l\'imites de un arreglo o cadena.
+
+Esta pr\'actica aborda dichos aspectos mediante la implementaci\'on directa en MASMx86 (\texttt{.386}, modelo \texttt{flat}, \texttt{stdcall}), permitiendo observar c\'omo se actualizan los registros y la memoria en cada iteraci\'on.
+
+Entre sus aplicaciones se encuentran el procesamiento secuencial de cadenas y arreglos, el c\'alculo iterativo de funciones matem\'aticas, la b\'usqueda y ordenamiento de datos en memoria y la implementaci\'on de bucles de control en sistemas de bajo nivel.
+
+\section{Objetivos de la pr\'actica}
+\textbf{Objetivo general:} Implementar y verificar en ensamblador x86 (MASM) el uso de ciclos mediante la instrucci\'on \texttt{LOOP}, saltos condicionales y estructuras repetitivas aplicadas al c\'alculo num\'erico, manejo de cadenas y ordenamiento de arreglos.
+
+\textbf{Objetivos espec\'ificos:}
+\begin{itemize}
+    \item Comprobar el funcionamiento b\'asico de \texttt{LOOP} en un ciclo de $5$ iteraciones que incremente un registro en $1$ en cada paso.
+    \item Implementar un ciclo de $5$ iteraciones con salto condicional que duplique un registro en cada iteraci\'on y salga anticipadamente si supera un valor de referencia.
+    \item Traducir y comprobar la l\'ogica de los ciclos \texttt{for}, \texttt{while} y \texttt{do-while} en ensamblador.
+    \item Calcular el factorial de $10$ mediante ciclos.
+    \item Sintetizar los conceptos clave del Cap\'itulo 4 del libro *Assembly Language for x86 Processors*.
+    \item Recorrer una cadena con \texttt{LOOP} asignando cada car\'acter a \texttt{EAX} en un n\'umero de iteraciones determinado por la longitud del arreglo sin asignarla manualmente.
+    \item Ordenar un arreglo de n\'umeros en orden ascendente utilizando ciclos.
+\end{itemize}
+
+\section{Marco te\'orico}
+\subsection{Instrucci\'on \texttt{LOOP} y control de ciclos}
+La instrucci\'on \texttt{LOOP etiqueta} decrementa en $1$ el registro contador \texttt{ECX} (en c\'odigo de $32$ bits) sin modificar las banderas de estado y salta a \texttt{etiqueta} si el nuevo valor de \texttt{ECX} es distinto de cero. Cuando \texttt{ECX} llega a $0$, el ciclo termina y la ejecuci\'on contin\'ua en la siguiente instrucci\'on.
+
+Para ciclos con condiciones adicionales o terminaci\'on anticipada, se combinan instrucciones como \texttt{CMP} y saltos condicionales (\texttt{JA}, \texttt{JGE}, \texttt{JL}, \texttt{JLE}, \texttt{JNZ}) o saltos incondicionales (\texttt{JMP}).
+
+\subsection{Resumen del Cap\'itulo 4: *Assembly Language for x86 Processors*}
+El Cap\'itulo 4 de *Assembly Language for x86 Processors* aborda los fundamentos de transferencia de datos, direccionamiento y operaciones aritm\'eticas b\'asicas en la arquitectura x86:
+\begin{itemize}
+    \item \textbf{Transferencia de datos y extensi\'on:} Uso de \texttt{MOV} (sin permitir transferencia directa memoria-memoria en una sola instrucci\'on), \texttt{MOVZX} (extensi\'on con ceros para operandos sin signo) y \texttt{MOVSX} (extensi\'on con signo), as\'i como \texttt{XCHG} y \texttt{LEA} (carga de direcci\'on efectiva).
+    \item \textbf{Aritm\'etica b\'asica y banderas:} Instrucciones \texttt{ADD}, \texttt{SUB}, \texttt{INC} y \texttt{DEC}, y su efecto sobre las banderas de estado (\texttt{Carry}, \texttt{Zero}, \texttt{Sign}, \texttt{Overflow}, \texttt{Auxiliary Carry} y \texttt{Parity}).
+    \item \textbf{Datos, variables y direccionamiento:} Declaraci\'on de variables en \texttt{.data} (\texttt{BYTE}, \texttt{WORD}, \texttt{DWORD}), operadores como \texttt{OFFSET}, \texttt{PTR} y \texttt{LENGTHOF}, y modos de direccionamiento directo e indirecto mediante registros (\texttt{ESI}, \texttt{EDI}, \texttt{EBX}) con escalas o desplazamientos.
+\end{itemize}
+
+\subsection{Recorrido de arreglos y ordenamiento}
+Para recorrer arreglos o cadenas en memoria se emplea un registro \'indice o puntero (como \texttt{ESI}) que avanza de elemento en elemento: sumando $1$ para arreglos de \texttt{BYTE} o sumando $4$ para arreglos de \texttt{DWORD} (de $32$ bits). El operador \texttt{LENGTHOF} permite obtener el n\'umero de elementos definidos en una variable sin escribir la longitud manualmente.
+
+El ordenamiento ascendente por intercambio de pares adyacentes (m\'etodo burbuja) compara elementos consecutivos y, si el elemento actual es mayor que el siguiente, intercambia sus posiciones en memoria a lo largo de varias pasadas hasta que el arreglo queda ordenado de menor a mayor.
+
+\section{Procedimiento}
+\textbf{Materiales y equipo utilizados:} Computadora personal con Windows, editor de c\'odigo (como Visual Studio Code) y ensamblador/enlazador MASM para arquitectura x86 (\texttt{.386}, \texttt{.model flat, stdcall}, \texttt{.stack 4096}).
+
+\textbf{Pasos realizados:}
+\begin{enumerate}
+    \item En la secci\'on \texttt{.data} se declararon \texttt{valorRef} (\texttt{DWORD 100}), \texttt{i} (\texttt{DWORD 0}), \texttt{cadena} (\texttt{BYTE "HOLA MUNDO", 0}), \texttt{arreglo} (\texttt{DWORD 5, 3, 8, 1, 9, 2, 7, 4, 6}) y \texttt{nArr} (\texttt{DWORD LENGTHOF arreglo}).
+    \item \textbf{Ejercicio 1:} Se carg\'o \texttt{ECX = 5} y \texttt{EAX = 0}; en \texttt{LOOP\_BASICO} se ejecut\'o \texttt{INC EAX} y \texttt{LOOP LOOP\_BASICO}.
+    \item \textbf{Ejercicio 2:} Se inicializ\'o \texttt{EAX = 1} y \texttt{ECX = 5}; en cada iteraci\'on de \texttt{CICLO\_CON\_SALTO} se aplic\'o \texttt{SHL EAX, 1}, se compar\'o con \texttt{valorRef} ($100$) mediante \texttt{CMP EAX, valorRef} y se us\'o \texttt{JA SALIR\_CICLO} para salir si superaba la referencia.
+    \item \textbf{Ejercicio 3:} Se implementaron tres estructuras con la variable \texttt{i}: \texttt{CICLO\_FOR} (condici\'on \texttt{CMP i, 5} / \texttt{JGE FIN\_FOR} antes de incrementar), \texttt{CICLO\_WHILE} (evaluaci\'on al inicio con \texttt{CMP i, 5} / \texttt{JGE FIN\_WHILE}) y \texttt{CICLO\_DOWHILE} (incremento primero y evaluaci\'on al final con \texttt{CMP i, 5} / \texttt{JL CICLO\_DOWHILE}).
+    \item \textbf{Ejercicio 4:} Se inicializ\'o \texttt{ECX = 10} y \texttt{EAX = 1}, multiplicando \texttt{EAX} por \texttt{ECX} con \texttt{MUL ECX} dentro de \texttt{FACTORIAL\_LOOP}.
+    \item \textbf{Ejercicio 6:} Se carg\'o \texttt{ECX = LENGTHOF cadena - 1}, se apunt\'o \texttt{ESI} a \texttt{cadena} con \texttt{LEA ESI, cadena} y en \texttt{CICLO\_ARREGLO} se carg\'o cada car\'acter en \texttt{EAX} con \texttt{MOVZX EAX, BYTE PTR [ESI]}, avanzando \texttt{ESI} con \texttt{INC ESI} y repitiendo con \texttt{LOOP CICLO\_ARREGLO}.
+    \item \textbf{Ejercicio 7:} Se usaron dos ciclos anidados (\texttt{LOOP\_EXTERNA} con \texttt{ECX = nArr - 1} y \texttt{COMPARAR} con \texttt{EDX}) comparando \texttt{[ESI]} y \texttt{[ESI+4]} de $4$ bytes e intercambiando cuando \texttt{EAX > EBX}.
+\end{enumerate}
+
+\textbf{Condiciones experimentales y precauciones:} Las pruebas se realizaron en modo plano de $32$ bits (\texttt{flat}). Debe cuidarse el tama\~no de los registros frente a multiplicaciones o desplazamientos crecientes, as\'i como preservar \texttt{ECX} en la pila (\texttt{PUSH ECX} / \texttt{POP ECX}) cuando se anidan bucles que usan \texttt{LOOP}.
+
+\subsection{Inciso 1: Funcionamiento b\'asico de \texttt{LOOP}}
+Se ejecutan $5$ iteraciones incrementando \texttt{EAX} de $1$ en $1$. Al concluir el ciclo, \texttt{EAX = 5} y \texttt{ECX = 0}.
+
+\subsection{Inciso 2: Ciclo con salto condicional}
+En cada iteraci\'on se aplica \texttt{SHL EAX, 1} para duplicar \texttt{EAX} y se compara con \texttt{valorRef} ($100$). Al superar $100$ (alcanzando $128$), la instrucci\'on \texttt{JA SALIR\_CICLO} provoca la salida anticipada del bucle.
+
+\subsection{Inciso 3: Estructuras \texttt{for}, \texttt{while} y \texttt{do-while}}
+Las tres estructuras iteran hasta que la condici\'on con \texttt{i} deja de cumplirse respecto al l\'imite $5$, finalizando con \texttt{i = 5} en cada caso.
+
+\subsection{Inciso 4: Factorial de $10$}
+El bucle \texttt{FACTORIAL\_LOOP} acumula el producto de $10$ down to $1$ en \texttt{EAX} mediante \texttt{MUL ECX}, obteniendo $10! = 3{,}628{,}800$.
+
+\subsection{Inciso 5: Resumen del Cap\'itulo 4}
+Queda integrado en el marco te\'orico (transferencia de datos, banderas de estado, direccionamiento de memoria y operadores como \texttt{LENGTHOF}).
+
+\subsection{Inciso 6: Manejo de arreglos / cadena con \texttt{LOOP}}
+Con \texttt{ECX = LENGTHOF cadena - 1} y \texttt{LEA ESI, cadena}, el bucle \texttt{CICLO\_ARREGLO} carga cada car\'acter de \texttt{cadena} en \texttt{EAX} con \texttt{MOVZX EAX, BYTE PTR [ESI]} y avanza \texttt{ESI} con \texttt{INC ESI} sin asignar la longitud manualmente.
+
+\subsection{Inciso 7: Ordenamiento ascendente del arreglo}
+Tras las pasadas de comparaci\'on e intercambio sobre los elementos \texttt{DWORD} de \texttt{arreglo}, los valores quedan ordenados de menor a mayor: \texttt{1, 2, 3, 4, 5, 6, 7, 8, 9}.
+
+\section{Conclusiones}
+La pr\'actica permiti\'o comprobar de forma directa c\'omo se construyen y controlan ciclos en ensamblador x86 mediante \texttt{LOOP}, comparaciones y saltos condicionales, aplic\'andolos a c\'alculos iterativos, recorrido de cadenas y ordenamiento de arreglos.
+
+Se cumplieron los objetivos planteados al implementar los ejercicios de ciclos, el resumen del Cap\'itulo 4 del libro de referencia, el recorrido de la cadena con longitud obtenida mediante \texttt{LENGTHOF} y el ordenamiento ascendente del arreglo.
+
+Como limitaci\'on del programa en \texttt{main.asm}, los resultados quedan almacenados en registros o en memoria sin mostrar salida por consola, y en el Ejercicio 2 el contador \texttt{ECX} se inicializa en $5$ mientras la condici\'on \texttt{EAX > 100} se alcanza tras varios desplazamientos. Como \'area de mejora, se puede a\~nadir una rutina de impresi\'on en consola para visualizar los valores intermedios y finales en tiempo de ejecuci\'on.
+
+\end{document}

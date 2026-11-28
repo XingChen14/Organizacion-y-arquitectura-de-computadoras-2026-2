@@ -1,0 +1,189 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\setlength{\headheight}{13.59999pt}
+\graphicspath{{fotos/}{../sourse/}}
+\captionsetup{hypcap=false}
+
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UABC -- Facultad de Ingeniería}
+\fancyhead[R]{\small Práctica \#1}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\newcommand{\foto}[3]{%
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}%
+    \captionof{figure}{#3}%
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Large \textbf{Universidad Autónoma de Baja California}\par}
+    \vspace{0.25cm}
+    {\large \textbf{Facultad de Ingeniería}\par}
+    \vspace{1.2cm}
+    
+    \includegraphics[width=0.38\textwidth]{logo.png}\par
+    \vspace{1.2cm}
+    
+    {\large \textbf{Laboratorio de Organización y Arquitectura de Computadoras}\par}
+    \vspace{0.8cm}
+    
+    {\LARGE \textbf{Práctica \#1}\par}
+    \vspace{0.35cm}
+    {\Large \textbf{Organización y arquitectura de una computadora de propósito general}\par}
+    \vspace{2cm}
+    
+    \textbf{\large Nombre del alumno:} \\
+    \textbf{Ana Chen Zhang} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del profesor:} \\
+    \textbf{Felix Arredondo Santamaria} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Fecha de entrega:} \\
+    \textbf{27/11/2026} \\
+    
+    \vspace{2cm}
+    
+    \vfill
+\end{titlepage}
+
+\section{Introducción}
+
+Una computadora de propósito general puede ejecutar distintos programas mediante la coordinación de su procesador, memoria principal, dispositivos de entrada y salida y sistema de interconexión. En esta práctica se inspeccionó una computadora Dell de escritorio y se fotografiaron sus componentes durante el desmontaje. El análisis relaciona las funciones descritas en la guía con los elementos físicos que se observan en la placa base y en el gabinete. \cite{guia}
+
+\section{Objetivo}
+
+Identificar la organización y la arquitectura de una computadora de propósito general mediante la inspección de sus componentes. Reconocer en el equipo estudiado la unidad central de procesamiento, la memoria principal, las interfaces de entrada y salida y los enlaces de interconexión, y documentarlos con fotografías.
+
+\section{Fundamento}
+
+La \textit{arquitectura} comprende características del sistema que utiliza el software, como el conjunto de instrucciones. La \textit{organización} describe cómo la computadora las implementa a través de sus componentes y conexiones. \cite{guia,stallings}
+
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item \textbf{CPU.} Interpreta y ejecuta instrucciones y realiza operaciones aritméticas y lógicas.
+    \item \textbf{Memoria principal.} La RAM almacena temporalmente las instrucciones y los datos en uso. Su contenido se pierde cuando se interrumpe la alimentación.
+    \item \textbf{Entrada y salida (E/S).} Incluye los controladores y puertos que permiten intercambiar información con periféricos y dispositivos de almacenamiento.
+    \item \textbf{Interconexión.} Los canales de memoria, las pistas de la placa y enlaces como PCI Express permiten transmitir información entre componentes.
+\end{itemize}
+
+\section{Equipo y material}
+
+Computadora Dell de escritorio, mesa de laboratorio, desarmador con punta de cruz y cámara para el registro fotográfico.
+
+\section{Procedimiento}
+
+La guía indica trabajar con el equipo apagado, desconectar la alimentación y los periféricos y seguir las precauciones contra descargas electrostáticas durante el manejo de los componentes. \cite{guia,dell}
+
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \item Con el gabinete abierto, se registró la posición de la placa base, los conectores y las ranuras de memoria.
+    \item Durante el desmontaje se documentaron la fuente de alimentación, el panel frontal y los módulos de RAM separados del equipo.
+    \item Se fotografió el procesador en el zócalo con el disipador retirado. Después se registró el zócalo vacío para observar sus contactos y el mecanismo de retención.
+    \item Se tomaron acercamientos de la pila, del chipset y del controlador auxiliar para leer sus marcas y distinguir sus funciones.
+\end{enumerate}
+
+\clearpage
+\section{Resultados e identificación de componentes}
+
+En la placa se observó la marca Dell y el número de parte \texttt{0GXM1W}. La inscripción \texttt{SR0PK} del procesador corresponde a un Intel Core i7-3770 con frecuencia base de 3.40 GHz. La marca \texttt{SLJ83} identifica al chipset Intel Q77 Express. El procesador admite Intel 64, una extensión de 64 bits del conjunto de instrucciones x86. \cite{intelcpu,intel64,intelpch}
+
+\begin{center}
+    \foto{7.6cm}{placa-dell.jpg}{Vista general de la placa Dell. El procesador está al centro-derecha, las ranuras DIMM a su derecha, los puertos traseros a la izquierda y las ranuras PCIe en la parte inferior.}
+\end{center}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.15cm}X@{}}
+\toprule
+\textbf{Función} & \textbf{Identificación en el equipo} \\
+\midrule
+Procesamiento & Intel Core i7-3770 en su zócalo. Ejecuta las instrucciones de los programas. \\
+Memoria principal & Módulos de RAM en ranuras DIMM. Almacenan datos e instrucciones durante la ejecución. La capacidad instalada no se pudo determinar a partir de las fotos. \\
+Entrada y salida & Puertos traseros, conector interno \texttt{FRONT USB} y conectores SATA. El chipset y los controladores auxiliares participan en la comunicación con los periféricos. \\
+Interconexión & Pistas de la placa, canales hacia las ranuras DIMM y enlaces PCIe para expansión. Las ranuras y los conectores muestran los puntos físicos de conexión. \\
+\bottomrule
+\end{tabularx}
+}
+
+\clearpage
+\subsection{Procesador, zócalo y componentes desmontados}
+
+\begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \foto{7.2cm}{procesador.jpg}{Procesador Intel Core i7-3770 instalado. La superficie metálica presenta residuos de pasta térmica.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \foto{7.2cm}{zocalo.jpg}{Zócalo con el procesador retirado. Se observan los contactos y la palanca de retención.}
+\end{minipage}
+
+\begin{center}
+    \foto{6.8cm}{desmontaje.jpg}{Componentes separados durante el desmontaje. Se observan la fuente y sus cables a la izquierda, los módulos de RAM en el borde superior, la cubierta frontal y el desarmador.}
+\end{center}
+
+La fuente convierte la alimentación de la red en tensiones de corriente continua para la placa y otros dispositivos. En la vista general también se observan conectores SATA para unidades de almacenamiento. Las fotografías no permiten identificar el modelo ni la capacidad de una unidad conectada.
+
+\clearpage
+\subsection{Chipset, controlador auxiliar y pila}
+
+\begin{minipage}[t]{0.32\linewidth}
+    \centering
+    \foto{6.5cm}{chipset.jpg}{Chipset Intel Q77 Express, identificado por la marca \texttt{SLJ83}.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+    \centering
+    \foto{6.5cm}{controladores.jpg}{Controlador auxiliar SMSC \texttt{SCH5545} y circuitos cercanos a las marcas SPI.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+    \centering
+    \foto{6.5cm}{pila.jpg}{Pila CR2032 de 3 V junto al conector \texttt{FRONT USB} y una ranura de expansión.}
+\end{minipage}
+
+El chipset Q77 actúa como concentrador de controladores para interfaces de E/S. La pila CR2032 mantiene el reloj de tiempo real cuando el equipo está desconectado. Los circuitos próximos a la marca SPI se registraron como evidencia visual y su contenido no se determinó durante la inspección.
+
+\section{Conclusiones}
+
+La inspección permitió relacionar las cuatro funciones principales de una computadora con elementos físicos. El procesador ejecuta las instrucciones, los módulos DIMM alojan la memoria principal y los puertos y sus controladores permiten comunicarse con periféricos. Las pistas y las ranuras de expansión muestran cómo se conectan esos componentes en la placa. Las marcas de los chips permitieron confirmar los modelos del procesador y del chipset, mientras que la capacidad de RAM queda pendiente de verificar con sus etiquetas o mediante el sistema.
+
+\renewcommand{\refname}{Referencias}
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0.1em}
+    \bibitem{guia} Universidad Autónoma de Baja California, Facultad de Ingeniería Mexicali.
+    \textit{Práctica 1: Organización y arquitectura de una computadora de propósito general}.
+    Guía de laboratorio de Organización y Arquitectura de Computadoras.
+    \bibitem{stallings} Stallings, W. (2016).
+    \textit{Computer Organization and Architecture: Designing for Performance}. Pearson.
+    \bibitem{dell} Dell. \href{https://dl.dell.com/manuals/all-products/esuprt_desktop/esuprt_optiplex_desktop/optiplex-7010_owner%27s%20manual2_en-us.pdf}{\textit{OptiPlex 9010/7010 Small Form Factor Owner's Manual}}. Procedimientos de servicio.
+    \bibitem{intelcpu} Intel. \href{https://www.intel.com/content/dam/www/public/us/en/documents/specification-updates/3rd-gen-core-desktop-specification-update.pdf}{\textit{Desktop 3rd Generation Intel Core Processor Family: Specification Update}}. Tabla de identificación del procesador.
+    \bibitem{intel64} Intel. \href{https://www.intel.com/content/www/us/en/products/sku/65719/intel-core-i73770-processor-8m-cache-up-to-3-90-ghz/specifications.html}{\textit{Intel Core i7-3770 Processor Specifications}}.
+    \bibitem{intelpch} Intel. \href{https://www.intel.com/content/dam/www/public/us/en/documents/specification-updates/7-series-chipset-pch-spec-update.pdf}{\textit{Intel 7 Series / C216 Chipset Family PCH: Specification Update}}. Tabla de marcas del encapsulado.
+\end{thebibliography}
+\end{document}

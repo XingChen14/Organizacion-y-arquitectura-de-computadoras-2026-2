@@ -1,0 +1,230 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{../sourse/}}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{lipsum} % paquete para texto de relleno
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=2.5cm, right=2.5cm, top=3cm, bottom=3cm}
+\setlength{\headheight}{13.59999pt}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small UABC -- Facultad de Ingeniería}
+\fancyhead[R]{\small Práctica \#4}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+
+\begin{document}
+
+% Portada
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    \textbf{\large Universidad Autónoma de Baja California}\\
+    \textbf{\large Facultad de Ingeniería}\\
+    \includegraphics[width=0.3\textwidth]{logo.png} %Colocar aqui la dirección de su imagen del logo
+    
+    \textbf{\large Laboratorio de Organización y arquitectura de computadoras}\\
+        \vspace{2cm}
+    \textbf{\Huge Práctica \# 4} \\
+    \textbf{\LARGE Fundamentos de Ensamblador x86 y Prueba de
+    Instrucciones Básicas} \\
+    
+    \vspace{2cm}
+    
+    \textbf{\large Nombre del alumno:} \\
+    \textbf{Ana Chen Zhang} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Nombre del profesor:} \\
+    \textbf{Felix Arredondo Santamaria} \\
+    
+    \vspace{1cm}
+    
+    \textbf{\large Fecha de entrega:} \\
+    \textbf{27/11/2026} \\
+    
+    \vspace{2cm}
+    
+    \vfill
+
+\end{titlepage}
+
+% Secciones del reporte
+\section{Introducción}
+\addcontentsline{toc}{section}{1. Introducción}
+El lenguaje ensamblador constituye la interfaz directa entre el software de alto nivel y la arquitectura física del microprocesador. A diferencia de los lenguajes compilados modernos que abstraen el funcionamiento del hardware, la programación en ensamblador x86 exige el control explícito de los registros internos de la Unidad Central de Procesamiento (CPU), el direccionamiento de la memoria principal y la gestión directa de las banderas de estado.
+
+El objetivo general de esta práctica consiste en comprender y aplicar los fundamentos de la arquitectura IA-32 mediante el análisis de las directivas de ensamblado en MASM, la experimentación con distintos modos de direccionamiento y la ejecución de instrucciones fundamentales de transferencia de datos, aritmética entera y lógica booleana. Dentro del curso de \textit{Organización y Arquitectura de Computadoras}, este ejercicio resulta indispensable para visualizar cómo el ciclo de búsqueda, decodificación y ejecución de instrucciones transforma operaciones simbólicas en manipulaciones binarias y hexadecimales dentro del procesador.
+
+\section{Problemática y Justificación}
+\addcontentsline{toc}{section}{2. Problemática y Justificación}
+Durante el desarrollo de software en lenguajes de alto nivel, los programadores suelen desconocer el costo computacional real de las operaciones aritméticas, las conversiones de tipo de dato y el acceso a variables en memoria. La problemática central que motiva esta práctica radica en la necesidad de entender cómo el procesador x86 representa internamente números con signo y sin signo, cómo extiende el ancho de palabra entre registros de 8, 16 y 32 bits, y cómo resuelve operaciones de división entera y lógica bit a bit sin comprometer la integridad de los datos.
+
+La relevancia de esta experiencia radica en que permite verificar de manera empírica la arquitectura von Neumann y el modelo de programación de 32 bits (IA-32). Asimismo, el dominio de estas instrucciones posee aplicaciones directas en la optimización de código crítico, el desarrollo de controladores de dispositivos, los sistemas embebidos, la ingeniería inversa y el análisis de vulnerabilidades a nivel de memoria.
+
+\section{Objetivos de la práctica}
+\addcontentsline{toc}{section}{3. Objetivos de la práctica}
+\textbf{Objetivo general:} Comprender y aplicar los fundamentos del lenguaje ensamblador x86 mediante el uso de directivas, modos de direccionamiento e instrucciones básicas de transferencia, aritméticas y lógicas.
+
+\textbf{Objetivos específicos:}
+\begin{itemize}
+    \item Identificar la función estructural y de asignación de memoria de las directivas fundamentales de MASM (\texttt{.386}, \texttt{.model flat, stdcall}, \texttt{.stack 4096}, \texttt{.data} y \texttt{.code}).
+    \item Sintetizar los elementos básicos del lenguaje ensamblador y la definición de datos conforme a las secciones 3.1 y 3.4 de Kip R. Irvine.
+    \item Implementar y verificar los modos de direccionamiento inmediato, directo (registro-registro, memoria-registro, registro-memoria) e indirecto mediante la instrucción \texttt{MOV}.
+    \item Ejecutar operaciones de transferencia con extensión de ceros y de signo (\texttt{MOVZX}, \texttt{MOVSX}) e intercambio (\texttt{XCHG}), así como instrucciones aritméticas (\texttt{INC}, \texttt{DEC}, \texttt{ADD}, \texttt{SUB}, \texttt{NEG}, \texttt{MUL}, \texttt{IMUL}, \texttt{DIV}, \texttt{IDIV}).
+    \item Desarrollar y validar programas en ensamblador x86 capaces de resolver expresiones aritméticas con signo y expresiones lógicas bit a bit, comprobando los valores finales en registros y memoria.
+\end{itemize} 
+
+\section{Marco teórico}
+\addcontentsline{toc}{section}{4. Marco teórico}
+
+\subsection*{Directivas de la Plantilla en Ensamblador (MASM)}
+Las directivas son comandos dirigidos al ensamblador (Microsoft Macro Assembler) que controlan la generación del código objeto, la organización de segmentos y la reserva de memoria, sin traducirse directamente en instrucciones máquina ejecutables por la CPU:
+\begin{itemize}
+    \item \texttt{.386}: Identifica el conjunto mínimo de instrucciones requerido para ensamblar el programa, habilitando el uso de registros de 32 bits (como \texttt{EAX}, \texttt{EBX}, \texttt{ECX}, \texttt{EDX}, \texttt{ESI}) y modos de direccionamiento propios de la arquitectura Intel 80386 y posteriores.
+    \item \texttt{.model flat, stdcall}: Define el modelo de memoria del programa y la convención de llamadas. El parámetro \texttt{flat} establece el modelo plano protegido de 32 bits (donde código y datos comparten un espacio lineal de direcciones de hasta 4 GB sin segmentación manual), mientras que \texttt{stdcall} especifica la convención estándar de paso de parámetros de derecha a izquierda en la pila utilizada por la API de Windows.
+    \item \texttt{.stack 4096}: Reserva un segmento de pila en tiempo de ejecución con un tamaño de 4096 bytes (4 KB), utilizado para almacenar direcciones de retorno de subrutinas, parámetros y variables locales temporales.
+    \item \texttt{.data}: Marca el inicio del segmento de datos estáticos donde se declaran e inicializan las variables globales del programa en memoria.
+    \item \texttt{.code}: Indica el inicio del segmento de código que contiene las instrucciones ejecutables organizadas dentro de procedimientos (como \texttt{main PROC}).
+\end{itemize}
+
+\subsection*{Resumen del Libro \textit{Assembly Language for x86 Processors} (6ta Edición)}
+De acuerdo con Kip R. Irvine (2011), la estructura léxica y la gestión de datos en ensamblador x86 se fundamentan en los siguientes principios:
+
+\textbf{Sección 3.1: Elementos Básicos del Lenguaje Ensamblador.} El código fuente en MASM se compone de elementos léxicos fundamentales:
+\begin{enumerate}
+    \item \textbf{Constantes enteras:} Valores numéricos compuestos por dígitos opcionalmente acompañados de un signo y un sufijo de base o radix (\texttt{h} para hexadecimal, \texttt{d} para decimal, \texttt{b} para binario, \texttt{o} para octal). Si una constante hexadecimal inicia con una letra (\texttt{A--F}), debe anteponerse un cero (ejemplo: \texttt{0A7h}) para distinguirla de un identificador.
+    \item \textbf{Expresiones enteras:} Combinaciones matemáticas de constantes enteras y operadores aritméticos (\texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{MOD}) que el ensamblador evalúa en tiempo de compilación antes de generar el código máquina.
+    \item \textbf{Constantes de carácter y cadena:} Caracteres individuales o secuencias delimitadas por comillas simples o dobles, almacenados internamente mediante su codificación ASCII.
+    \item \textbf{Palabras reservadas e identificadores:} Las palabras reservadas incluyen mnemónicos de instrucciones (\texttt{MOV}, \texttt{ADD}), nombres de registros y directivas. Los identificadores son nombres definidos por el programador para etiquetas y variables; no distinguen entre mayúsculas y minúsculas, admiten hasta 247 caracteres y no pueden comenzar con un dígito.
+    \item \textbf{Directivas e instrucciones:} Las directivas guían al ensamblador durante la traducción, mientras que las instrucciones se ensamblan en código máquina con la sintaxis estándar: \texttt{[etiqueta:] mnemónico [operandos] [;comentario]}.
+\end{enumerate}
+
+\textbf{Sección 3.4: Definición de Datos.} La reserva e inicialización de memoria en el segmento \texttt{.data} emplea directivas intrínsecas que determinan el ancho en bytes y la interpretación del signo de cada variable:
+\begin{table}[h!]
+    \centering
+    \caption{Directivas de definición de datos en MASM x86 (Irvine, 2011).}
+    \begin{tabularx}{\textwidth}{l c X}
+        \toprule
+        \textbf{Directiva} & \textbf{Tamaño} & \textbf{Descripción y Rango de Valores} \\
+        \midrule
+        \texttt{BYTE} & 8 bits (1 byte) & Entero sin signo ($0$ a $255$). \\
+        \texttt{SBYTE} & 8 bits (1 byte) & Entero con signo en complemento a dos ($-128$ a $+127$). \\
+        \texttt{WORD} & 16 bits (2 bytes) & Entero sin signo ($0$ a $65{,}535$). \\
+        \texttt{SWORD} & 16 bits (2 bytes) & Entero con signo ($-32{,}768$ a $+32{,}767$). \\
+        \texttt{DWORD} & 32 bits (4 bytes) & Entero doble palabra sin signo ($0$ a $2^{32}-1$). \\
+        \texttt{SDWORD} & 32 bits (4 bytes) & Entero doble palabra con signo ($-2^{31}$ a $2^{31}-1$). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+El operador \texttt{?} permite declarar variables no inicializadas (como \texttt{Rval SDWORD ?}), reservando espacio sin asignar un valor inicial específico. Asimismo, la arquitectura x86 utiliza almacenamiento \textit{Little-Endian}, colocando el byte menos significativo en la dirección de memoria más baja.
+
+\subsection*{Modos de Direccionamiento e Instrucciones Básicas}
+Según Stallings (2018) y Patterson \& Hennessy (2016), los modos de direccionamiento definen cómo la CPU localiza los operandos de una instrucción: \textbf{inmediato} (el dato es una constante embebida en la instrucción), \textbf{directo} (el operando es un registro o una dirección fija de memoria) e \textbf{indirecto} (un registro puntero, cargado previamente con \texttt{OFFSET}, contiene la dirección efectiva del dato en memoria).
+
+Para la manipulación de datos de distinto ancho, \texttt{MOVZX} realiza una extensión con ceros para enteros sin signo, mientras que \texttt{MOVSX} replica el bit más significativo para preservar el valor numérico en complemento a dos. En la aritmética entera con signo de 32 bits, la instrucción \texttt{CDQ} (\textit{Convert Doubleword to Quadword}) extiende el bit de signo de \texttt{EAX} hacia todo el registro \texttt{EDX} antes de ejecutar \texttt{IDIV}, evitando desbordamientos de división (Tanenbaum \& Austin, 2013).
+
+\section{Procedimiento}
+\addcontentsline{toc}{section}{5. Procedimiento}
+\textbf{Materiales y equipos utilizados:}
+\begin{itemize}
+    \item Computadora personal con sistema operativo Windows de arquitectura x86/x64.
+    \item Entorno de desarrollo integrado (IDE) Visual Studio con soporte para Microsoft Macro Assembler (MASM) y depurador de registros y memoria.
+    \item Bibliotecas del sistema operativo (\texttt{kernel32.lib}) y plantilla base de ensamblador x86.
+    \item Bibliografía de referencia: \textit{Assembly Language for x86 Processors} (6ta edición), Kip R. Irvine.
+\end{itemize}
+
+\textbf{Descripción detallada de los pasos seguidos:}
+\begin{enumerate}
+    \item \textbf{Análisis de la plantilla:} Se abrió el proyecto en ensamblador y se identificaron las directivas de configuración del procesador (\texttt{.386}), modelo de memoria (\texttt{.model flat, stdcall}), pila (\texttt{.stack 4096}) y segmentos (\texttt{.data}, \texttt{.code}).
+    \item \textbf{Declaración de variables en el segmento \texttt{.data}:} Se definieron variables enteras con signo de 32 bits (\texttt{var1}, \texttt{var2}, \texttt{var3}), variables de 8 y 16 bits con y sin signo (\texttt{valByte}, \texttt{valSByte}, \texttt{valWord}) y las constantes simbólicas para las expresiones aritméticas (\texttt{Xval = 25}, \texttt{Yval = 50}, \texttt{Zval = 112}) junto con las variables destino \texttt{Rval} y \texttt{RvalByte}.
+    \item \textbf{Pruebas de modos de direccionamiento:} Mediante la instrucción \texttt{MOV}, se transfirieron valores inmediatos a registros y memoria, se realizaron transferencias directas entre registros y memoria, y se implementó el direccionamiento indirecto cargando la dirección de \texttt{var3} en \texttt{ESI} con el operador \texttt{OFFSET} y desreferenciando mediante \texttt{[esi]}.
+    \item \textbf{Pruebas de transferencia y aritmética:} Se verificó la extensión de datos con \texttt{MOVZX} y \texttt{MOVSX}, el intercambio con \texttt{XCHG}, las operaciones unarias y binarias (\texttt{INC}, \texttt{DEC}, \texttt{ADD}, \texttt{SUB}, \texttt{NEG}) y la multiplicación/división con signo (\texttt{IMUL}, \texttt{CDQ}, \texttt{IDIV}).
+    \item \textbf{Implementación de expresiones aritméticas y lógicas:} Se codificaron las tres expresiones aritméticas con signo y las dos expresiones booleanas bit a bit utilizando \texttt{NOT}, \texttt{AND} y \texttt{OR}, verificando paso a paso los valores hexadecimales y decimales en la ventana de registros del depurador.
+\end{enumerate}
+
+
+\section{Resultados con pruebas}
+
+\subsection*{Análisis de Ejecución y Verificación de Registros}
+Durante la depuración paso a paso (\textit{Step Into}), se comprobaron las transiciones de estado en los registros de propósito general:
+
+\begin{table}[h!]
+    \centering
+    \caption{Verificación de modos de direccionamiento e instrucciones básicas.}
+    \begin{tabularx}{\textwidth}{l l c c X}
+        \toprule
+        \textbf{Instrucción} & \textbf{Tipo / Modo} & \textbf{Hexadecimal} & \textbf{Decimal} & \textbf{Efecto en Registro / Memoria} \\
+        \midrule
+        \texttt{mov eax, 10} & Inmediato a reg. & \texttt{0000000Ah} & $10$ & Carga constante directa en \texttt{EAX}. \\
+        \texttt{mov var1, 50} & Inmediato a mem. & \texttt{00000032h} & $50$ & Sobrescribe \texttt{var1} en RAM. \\
+        \texttt{mov edx, [esi]} & Indirecto reg. & \texttt{00000005h} & $5$ & Lee contenido apuntado por \texttt{ESI}. \\
+        \texttt{movzx eax, valByte} & Ext. sin signo & \texttt{00000014h} & $20$ & Rellena bits $8\text{--}31$ con ceros. \\
+        \texttt{movsx ebx, valSByte} & Ext. con signo & \texttt{FFFFFFFBh} & $-5$ & Replica bit de signo ($1$) a 32 bits. \\
+        \texttt{neg eax} (tras \texttt{add}) & Complemento a 2 & \texttt{FFFFFFE6h} & $-26$ & Invierte signo de $+26$ a $-26$. \\
+        \texttt{idiv ebx} ($50 / 5$) & División signo & \texttt{0000000Ah} & $10$ & Cociente en \texttt{EAX}; residuo $0$ en \texttt{EDX}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection*{Cálculos y Resultados de las Expresiones Aritméticas}
+Con los valores iniciales $Xval = 25$, $Yval = 50$ y $Zval = 112$:
+\begin{enumerate}
+    \item $Rval = -Xval - (Yval + Zval) = -25 - (50 + 112) = -25 - 162 = -187$ (\texttt{FFFFFF45h} en complemento a dos).
+    \item $Rval = (-Xval / Zval) \times Yval = (-25 / 112) \times 50 = 0 \times 50 = 0$ (\texttt{00000000h}; \texttt{IDIV} trunca el cociente entero a $0$ y deja residuo $-25$ en \texttt{EDX}).
+    \item $Rval = (Zval \times Xval) / (Xval - Yval) = (112 \times 25) / (25 - 50) = 2800 / -25 = -112$ (\texttt{FFFFFF90h}).
+\end{enumerate}
+
+\subsection*{Cálculos y Resultados de las Expresiones Lógicas}
+\begin{enumerate}
+    \item $Rval = \neg(10100111_2) \lor (11100010_2) = 01011000_2 \lor 11100010_2 = 11011010_2$ (\texttt{DAh} = $218$ decimal en \texttt{AL} y \texttt{000000DAh} en \texttt{Rval}).
+    \item $Rval = \neg((11101101_2 \land 10101010_2) \lor 10111101_2) = \neg(10101000_2 \lor 10111101_2) = \neg(10111101_2) = 01000010_2$ (\texttt{42h} = $66$ decimal en \texttt{RvalByte} y \texttt{00000042h} en \texttt{Rval}).
+\end{enumerate}
+
+\begin{table}[h!]
+    \centering
+    \caption{Resumen de resultados finales almacenados en la variable \texttt{Rval}.}
+    \begin{tabularx}{\textwidth}{l X c c}
+        \toprule
+        \textbf{Tipo} & \textbf{Expresión Evaluada} & \textbf{Valor Hex (\texttt{Rval})} & \textbf{Valor Decimal} \\
+        \midrule
+        Aritmética 1 & $-Xval - (Yval + Zval)$ & \texttt{FFFFFF45h} & $-187$ \\
+        Aritmética 2 & $(-Xval / Zval) \times Yval$ & \texttt{00000000h} & $0$ \\
+        Aritmética 3 & $(Zval \times Xval) / (Xval - Yval)$ & \texttt{FFFFFF90h} & $-112$ \\
+        Lógica 1 & $\neg(10100111_2) \lor (11100010_2)$ & \texttt{000000DAh} & $218$ \\
+        {000000DAh} & $218$ \\
+        Lógica 2 & $\neg((11101101_2 \land 10101010_2) \lor 10111101_2)$ & \texttt{00000042h} & $66$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Conclusiones}
+\addcontentsline{toc}{section}{7. Conclusiones}
+El desarrollo de la Práctica \#4 permitió consolidar la comprensión de la arquitectura IA-32 y la programación en lenguaje ensamblador x86 mediante la interacción directa con registros, memoria y unidades aritmético-lógicas. A través de la revisión de las directivas de MASM y del texto de Irvine (2011), se estableció cómo el ensamblador estructura los segmentos de memoria plana y gestiona los distintos tamaños de palabra.
+
+La ejecución controlada de los modos de direccionamiento demostró la diferencia operativa entre manipular constantes inmediatas, acceder directamente a etiquetas de memoria y utilizar punteros indirectos mediante \texttt{OFFSET}. Asimismo, se comprobó la importancia crítica de preparar correctamente los operandos antes de operaciones con signo: el uso de \texttt{MOVSX} para conservar el complemento a dos y la ejecución obligatoria de \texttt{CDQ} antes de \texttt{IDIV} resultan indispensables para evitar excepciones de desbordamiento y garantizar la exactitud en expresiones aritméticas como $(-Xval/Zval)\times Yval$ y $(Zval\times Xval)/(Xval-Yval)$. Como limitación inherente a la división entera en ensamblador, se observó el truncamiento hacia cero cuando el dividendo es menor que el divisor ($-25 / 112 = 0$), lo cual abre la posibilidad de explorar en futuras prácticas el uso de la unidad de punto flotante (FPU x87) o instrucciones SIMD para aritmética fraccionaria.
+
+\vspace{0.5cm}
+\noindent\textbf{Referencias bibliográficas:}
+\begin{itemize}
+    \item Irvine, K. R. (2011). \textit{Assembly Language for x86 Processors} (6th ed.). Prentice Hall.
+    \item Patterson, D. A., \& Hennessy, J. L. (2016). \textit{Computer organization and design: The hardware/software interface} (ARM ed.). Morgan Kaufmann.
+    \item Stallings, W. (2018). \textit{Computer organization and architecture} (11th ed.). Pearson.
+    \item Tanenbaum, A. S., \& Austin, T. (2013). \textit{Structured computer organization} (6th ed.). Pearson.
+\end{itemize}
+
+\end{document}

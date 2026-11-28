@@ -1,0 +1,264 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.1)  27 NOV 2026 20:54
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**c:/Users/orimu/Downloads/Latex_OAC_2026/Practica3/practica3.tex
+(c:/Users/orimu/Downloads/Latex_OAC_2026/Practica3/practica3.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
+File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+ (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks20
+ (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen157
+\Gin@req@width=\dimen158
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+\f@nch@headwidth=\skip51
+\f@nch@offset@elh=\skip52
+\f@nch@offset@erh=\skip53
+\f@nch@offset@olh=\skip54
+\f@nch@offset@orh=\skip55
+\f@nch@offset@elf=\skip56
+\f@nch@offset@erf=\skip57
+\f@nch@offset@olf=\skip58
+\f@nch@offset@orf=\skip59
+\f@nch@height=\skip60
+\f@nch@footalignment=\skip61
+\f@nch@widthL=\skip62
+\f@nch@widthC=\skip63
+\f@nch@widthR=\skip64
+\@temptokenb=\toks21
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box53
+\beforetitleunit=\skip65
+\aftertitleunit=\skip66
+\ttl@plus=\dimen159
+\ttl@minus=\dimen160
+\ttl@toksa=\toks22
+\titlewidth=\dimen161
+\titlewidthlast=\dimen162
+\titlewidthfirst=\dimen163
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count286
+) (c:\Users\orimu\Downloads\Latex_OAC_2026\Practica3\build\practica3.aux)
+\openout1 = `practica3.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(71.13188pt, 455.24411pt, 71.13188pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=702.78308pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-39.7381pt
+* \headheight=13.59999pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=35.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count287
+\scratchdimen=\dimen164
+\scratchbox=\box54
+\nofMPsegments=\count288
+\nofMParguments=\count289
+\everyMPshowfont=\toks23
+\MPscratchCnt=\count290
+\MPscratchDim=\dimen165
+\MPnumerator=\count291
+\makeMPintoPDFobject=\count292
+\everyMPtoPDFconversion=\toks24
+) (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (C:\Users\orimu\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+<../sourse/logo.png, id=1, 316.0608pt x 394.8351pt>
+File: ../sourse/logo.png Graphic file (type png)
+<use ../sourse/logo.png>
+Package pdftex.def Info: ../sourse/logo.png  used on input line 54.
+(pdftex.def)             Requested size: 172.99498pt x 216.11769pt.
+ [1
+
+{C:/Users/orimu/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <../sourse/logo.png>] [1]
+Overfull \hbox (1.0081pt too wide) in paragraph at lines 107--110
+\OT1/cmr/m/n/12 En cada di-a-grama se iden-ti-f-i-can cu-a-tro fun-ciones: proce-samiento, memo-ria, en-trada/salida
+ []
+
+<sourse//MC68HC12 Block Diagram.jpg, id=15, 322.95656pt x 449.42906pt>
+File: sourse//MC68HC12 Block Diagram.jpg Graphic file (type jpg)
+<use sourse//MC68HC12 Block Diagram.jpg>
+Package pdftex.def Info: sourse//MC68HC12 Block Diagram.jpg  used on input line 114.
+(pdftex.def)             Requested size: 143.1214pt x 199.16893pt.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 120.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 120.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 120.
+<sourse//INTEL386 Block Diagram.jpg, id=16, 325.215pt x 414.79968pt>
+File: sourse//INTEL386 Block Diagram.jpg Graphic file (type jpg)
+<use sourse//INTEL386 Block Diagram.jpg>
+Package pdftex.def Info: sourse//INTEL386 Block Diagram.jpg  used on input line 126.
+(pdftex.def)             Requested size: 156.15105pt x 199.16487pt.
+[2
+
+ <./sourse//MC68HC12 Block Diagram.jpg>]
+<sourse//AM3359 Block Diagram.jpg, id=21, 414.04688pt x 427.5975pt>
+File: sourse//AM3359 Block Diagram.jpg Graphic file (type jpg)
+<use sourse//AM3359 Block Diagram.jpg>
+Package pdftex.def Info: sourse//AM3359 Block Diagram.jpg  used on input line 140.
+(pdftex.def)             Requested size: 192.85832pt x 199.17006pt.
+<sourse//SAMA5D3 Block Diagram.jpg, id=22, 623.32875pt x 453.19313pt>
+File: sourse//SAMA5D3 Block Diagram.jpg Graphic file (type jpg)
+<use sourse//SAMA5D3 Block Diagram.jpg>
+Package pdftex.def Info: sourse//SAMA5D3 Block Diagram.jpg  used on input line 152.
+(pdftex.def)             Requested size: 273.94211pt x 199.17047pt.
+
+Underfull \hbox (badness 1308) in paragraph at lines 154--156
+[]\OT1/cmr/bx/n/12 Memoria: \OT1/cmr/m/n/12 Cach^^Ses \OT1/cmr/m/it/12 ICache \OT1/cmr/m/n/12 y \OT1/cmr/m/it/12 DCache\OT1/cmr/m/n/12 , ROM, SRAM0 y SRAM1. La in-ter-faz
+ []
+
+[3 <./sourse//INTEL386 Block Diagram.jpg> <./sourse//AM3359 Block Diagram.jpg>]
+<sourse//SAM9X60 Block Diagram.jpg, id=28, 568.37344pt x 447.92343pt>
+File: sourse//SAM9X60 Block Diagram.jpg Graphic file (type jpg)
+<use sourse//SAM9X60 Block Diagram.jpg>
+Package pdftex.def Info: sourse//SAM9X60 Block Diagram.jpg  used on input line 166.
+(pdftex.def)             Requested size: 252.72157pt x 199.16467pt.
+<sourse//ADSP-1981BL Block Diagram.jpg, id=29, 650.43pt x 442.65375pt>
+File: sourse//ADSP-1981BL Block Diagram.jpg Graphic file (type jpg)
+<use sourse//ADSP-1981BL Block Diagram.jpg>
+Package pdftex.def Info: sourse//ADSP-1981BL Block Diagram.jpg  used on input line 180.
+(pdftex.def)             Requested size: 292.66101pt x 199.17207pt.
+ [4 <./sourse//SAMA5D3 Block Diagram.jpg> <./sourse//SAM9X60 Block Diagram.jpg>]
+<sourse//ZL38051 Block Diagram.jpg, id=33, 452.4403pt x 194.22563pt>
+File: sourse//ZL38051 Block Diagram.jpg Graphic file (type jpg)
+<use sourse//ZL38051 Block Diagram.jpg>
+Package pdftex.def Info: sourse//ZL38051 Block Diagram.jpg  used on input line 195.
+(pdftex.def)             Requested size: 427.93115pt x 183.70421pt.
+ [5 <./sourse//ADSP-1981BL Block Diagram.jpg> <./sourse//ZL38051 Block Diagram.jpg>] [6
+
+]
+Underfull \hbox (badness 2990) in paragraph at lines 234--236
+[]\OT1/cmr/m/n/12 Microchip Tech-nol-ogy. \OT1/cmr/m/it/12 AT-mega48A/PA/88A/PA/168A/PA/328/P Data Sheet\OT1/cmr/m/n/12 .
+ []
+
+
+Underfull \hbox (badness 7133) in paragraph at lines 240--242
+[]\OT1/cmr/m/n/12 Microchip Tech-nol-ogy. \OT1/cmr/m/it/12 SAMA5D3 Xplained Eval-u-a-tion Kit User's Guide\OT1/cmr/m/n/12 .
+ []
+
+[7] (c:\Users\orimu\Downloads\Latex_OAC_2026\Practica3\build\practica3.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 2642 strings out of 467870
+ 44587 string characters out of 5418356
+ 460736 words of memory out of 5000000
+ 31530 multiletter control sequences out of 15000+600000
+ 633902 words of font info for 61 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 57i,13n,65p,522b,321s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\orimu\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/orimu/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/orimu/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/orimu/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/orimu/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/orimu/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/orimu/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/orimu/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
+Output written on c:\Users\orimu\Downloads\Latex_OAC_2026\Practica3\build\practica3.pdf (8 pages, 1086038 bytes).
+PDF statistics:
+ 79 PDF objects out of 1000 (max. 8388607)
+ 0 named destinations out of 1000 (max. 500000)
+ 41 words of extra memory for PDF output out of 10000 (max. 10000000)
+
